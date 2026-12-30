@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "snapshot_at": "2026-01-15T12:00:00+00:00",
+  "areas": [
+    {"area_id": "living_room", "name": "Living Room", "floor_id": "ground", "floor_name": "Ground Floor"},
+    {"area_id": "kitchen", "name": "Kitchen", "floor_id": "ground", "floor_name": "Ground Floor"},
+    {"area_id": "dining_room", "name": "Dining Room", "floor_id": "ground", "floor_name": "Ground Floor"},
+    {"area_id": "bedroom", "name": "Bedroom", "floor_id": "upper", "floor_name": "Upper Floor"},
+    {"area_id": "office", "name": "Office", "floor_id": "upper", "floor_name": "Upper Floor"},
+    {"area_id": "hallway", "name": "Hallway", "floor_id": "ground", "floor_name": "Ground Floor"},
+    {"area_id": "bathroom", "name": "Bathroom", "floor_id": "upper", "floor_name": "Upper Floor"},
+    {"area_id": "patio", "name": "Patio", "floor_id": "ground", "floor_name": "Ground Floor"}
+  ],
+  "entities": [
+    {
+      "entity_id": "scene.movie_night",
+      "domain": "scene",
+      "friendly_name": "Movie Night",
+      "area_id": null,
+      "platform": null
+    },
+    {
+      "entity_id": "scene.bright_morning",
+      "domain": "scene",
+      "friendly_name": "Bright Morning",
+      "area_id": null,
+      "platform": null
+    },
+    {
+      "entity_id": "scene.cozy_evening",
+      "domain": "scene",
+      "friendly_name": "Cozy Evening",
+      "area_id": null,
+      "platform": null
+    },
+    {
+      "entity_id": "humidifier.living_room_humidifier",
+      "domain": "humidifier",
+      "friendly_name": "Humidifier",
+      "area_id": "living_room",
+      "platform": "vesync",
+      "static_attrs": {
+        "available_modes": ["auto", "normal", "sleep"],
+        "max_humidity": 80,
+        "min_humidity": 30
+      }
+    },
+    {
+      "entity_id": "weather.home_weather",
+      "domain": "weather",
+      "friendly_name": "Home Weather",
+      "area_id": null,
+      "platform": "open_meteo",
+      "temperature_unit": "°C",
+      "wind_speed_unit": "km/h",
+      "has_precipitation_probability": true
+    },
+    {
+      "entity_id": "media_player.living_room_tv",
+      "domain": "media_player",
+      "friendly_name": "Living Room TV",
+      "area_id": "living_room",
+      "platform": "androidtv_remote",
+      "device_class": "tv",
+      "static_attrs": {
+        "source_list": ["Netflix", "YouTube", "Spotify", "HDMI 1"]
+      },
+      "volume_entity_id": "media_player.living_room_tv_cast",
+      "ma_entity_id": "media_player.living_room_tv_ma"
+    },
+    {
+      "entity_id": "media_player.living_room_speaker",
+      "domain": "media_player",
+      "friendly_name": "Living Room Speaker",
+      "area_id": "living_room",
+      "platform": "music_assistant",
+      "device_class": "speaker",
+      "static_attrs": {
+        "sound_mode_list": ["Balanced", "Warm", "Bass Boost", "Voice Clarity"]
+      },
+      "ma_entity_id": "media_player.living_room_speaker"
+    },
+    {
+      "entity_id": "media_player.kitchen_speaker",
+      "domain": "media_player",
+      "friendly_name": "Kitchen Speaker",
+      "area_id": "kitchen",
+      "platform": "music_assistant",
+      "device_class": "speaker",
+      "static_attrs": {},
+      "ma_entity_id": "media_player.kitchen_speaker"
+    },
+    {
+      "entity_id": "vacuum.robot_vacuum",
+      "domain": "vacuum",
+      "friendly_name": "Robot Vacuum",
+      "area_id": "living_room",
+      "platform": "roomba",
+      "fan_speed_list": ["quiet", "normal", "turbo"]
+    },
+    {
+      "entity_id": "switch.night_mode",
+      "domain": "switch",
+      "friendly_name": "Night Mode",
+      "area_id": null,
+      "platform": "input_boolean"
+    },
+    {
+      "entity_id": "switch.coffee_maker",
+      "domain": "switch",
+      "friendly_name": "Coffee Maker",
+      "area_id": "kitchen",
+      "platform": "mqtt"
+    },
+    {
+      "entity_id": "switch.patio_camera",
+      "domain": "switch",
+      "friendly_name": "Patio Camera",
+      "area_id": "patio",
+      "platform": "camera_privacy"
+    },
+    {
+      "entity_id": "light.living_room_floor_lamp",
+      "domain": "light",
+      "friendly_name": "Living Room Floor Lamp",
+      "area_id": "living_room",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2000,
+        "supported_color_modes": ["color_temp", "xy"]
+      }
+    },
+    {
+      "entity_id": "light.living_room_tv_backlight",
+      "domain": "light",
+      "friendly_name": "TV Backlight",
+      "area_id": "living_room",
+      "platform": "govee",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2000,
+        "supported_color_modes": ["color_temp", "rgb"]
+      }
+    },
+    {
+      "entity_id": "light.kitchen_spotlight_1",
+      "domain": "light",
+      "friendly_name": "Kitchen Spotlight 1",
+      "area_id": "kitchen",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.kitchen_spotlight_2",
+      "domain": "light",
+      "friendly_name": "Kitchen Spotlight 2",
+      "area_id": "kitchen",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.kitchen_spotlight_3",
+      "domain": "light",
+      "friendly_name": "Kitchen Spotlight 3",
+      "area_id": "kitchen",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.kitchen_spotlight_4",
+      "domain": "light",
+      "friendly_name": "Kitchen Spotlight 4",
+      "area_id": "kitchen",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.kitchen_spotlights",
+      "domain": "light",
+      "friendly_name": "Kitchen Spotlights",
+      "area_id": "kitchen",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      },
+      "members": [
+        "light.kitchen_spotlight_1",
+        "light.kitchen_spotlight_2",
+        "light.kitchen_spotlight_3",
+        "light.kitchen_spotlight_4"
+      ],
+      "group_attr_key": "group_entities"
+    },
+    {
+      "entity_id": "light.dining_room_chandelier",
+      "domain": "light",
+      "friendly_name": "Dining Room Chandelier",
+      "area_id": "dining_room",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.dining_room_lamp",
+      "domain": "light",
+      "friendly_name": "Dining Room Lamp",
+      "area_id": "dining_room",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2000,
+        "supported_color_modes": ["color_temp", "xy"]
+      }
+    },
+    {
+      "entity_id": "light.bedroom_left_nightstand",
+      "domain": "light",
+      "friendly_name": "Left Nightstand Lamp",
+      "area_id": "bedroom",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2000,
+        "supported_color_modes": ["color_temp", "xy"]
+      }
+    },
+    {
+      "entity_id": "light.bedroom_right_nightstand",
+      "domain": "light",
+      "friendly_name": "Right Nightstand Lamp",
+      "area_id": "bedroom",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2000,
+        "supported_color_modes": ["color_temp", "xy"]
+      }
+    },
+    {
+      "entity_id": "light.bedroom_nightstands",
+      "domain": "light",
+      "friendly_name": "Nightstand Lamps",
+      "area_id": "bedroom",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2000,
+        "supported_color_modes": ["color_temp", "xy"]
+      },
+      "members": [
+        "light.bedroom_left_nightstand",
+        "light.bedroom_right_nightstand"
+      ],
+      "group_attr_key": "group_entities"
+    },
+    {
+      "entity_id": "light.bedroom_ceiling",
+      "domain": "light",
+      "friendly_name": "Bedroom Ceiling Light",
+      "area_id": "bedroom",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.office_desk_lamp",
+      "domain": "light",
+      "friendly_name": "Office Desk Lamp",
+      "area_id": "office",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2000,
+        "supported_color_modes": ["color_temp", "xy"]
+      }
+    },
+    {
+      "entity_id": "light.office_bookshelf_light",
+      "domain": "light",
+      "friendly_name": "Office Bookshelf Light",
+      "area_id": "office",
+      "platform": "mqtt",
+      "static_attrs": {
+        "supported_color_modes": ["brightness"]
+      }
+    },
+    {
+      "entity_id": "light.hallway_ceiling_1",
+      "domain": "light",
+      "friendly_name": "Hallway Ceiling 1",
+      "area_id": "hallway",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.hallway_ceiling_2",
+      "domain": "light",
+      "friendly_name": "Hallway Ceiling 2",
+      "area_id": "hallway",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.hallway_lights",
+      "domain": "light",
+      "friendly_name": "Hallway Lights",
+      "area_id": "hallway",
+      "platform": "group",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      },
+      "members": [
+        "light.hallway_ceiling_1",
+        "light.hallway_ceiling_2"
+      ],
+      "group_attr_key": "entity_id"
+    },
+    {
+      "entity_id": "light.bathroom_vanity_1",
+      "domain": "light",
+      "friendly_name": "Bathroom Vanity 1",
+      "area_id": "bathroom",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.bathroom_vanity_2",
+      "domain": "light",
+      "friendly_name": "Bathroom Vanity 2",
+      "area_id": "bathroom",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      }
+    },
+    {
+      "entity_id": "light.bathroom_shower_light",
+      "domain": "light",
+      "friendly_name": "Bathroom Shower Light",
+      "area_id": "bathroom",
+      "platform": "mqtt",
+      "static_attrs": {
+        "supported_color_modes": ["brightness"]
+      }
+    },
+    {
+      "entity_id": "light.bathroom_lights",
+      "domain": "light",
+      "friendly_name": "Bathroom Lights",
+      "area_id": "bathroom",
+      "platform": "group",
+      "static_attrs": {
+        "max_color_temp_kelvin": 6500,
+        "min_color_temp_kelvin": 2200,
+        "supported_color_modes": ["color_temp"]
+      },
+      "members": [
+        "light.bathroom_vanity_1",
+        "light.bathroom_vanity_2",
+        "light.bathroom_shower_light"
+      ],
+      "group_attr_key": "entity_id"
+    },
+    {
+      "entity_id": "light.patio_string_lights",
+      "domain": "light",
+      "friendly_name": "Patio String Lights",
+      "area_id": "patio",
+      "platform": "mqtt",
+      "static_attrs": {
+        "max_color_temp_kelvin": 5000,
+        "min_color_temp_kelvin": 2000,
+        "supported_color_modes": ["color_temp"]
+      }
+    }
+  ],
+  "companion_entities": [
+    {
+      "entity_id": "media_player.living_room_tv_cast",
+      "domain": "media_player",
+      "friendly_name": "Living Room TV Cast",
+      "area_id": "living_room",
+      "platform": "cast",
+      "paired_to": "media_player.living_room_tv"
+    },
+    {
+      "entity_id": "media_player.living_room_tv_ma",
+      "domain": "media_player",
+      "friendly_name": "Living Room TV",
+      "area_id": null,
+      "platform": "music_assistant",
+      "paired_to": "media_player.living_room_tv"
+    }
+  ],
+  "auto_lights": [
+    {
+      "entity_id": "auto_lights.hallway_lights",
+      "friendly_name": "Automatic lights for the Hallway Lights",
+      "automations": [
+        "automation.hallway_motion_on",
+        "automation.hallway_motion_off",
+        "automation.front_door_hallway_on"
+      ],
+      "sensors": "motion sensor and door sensor"
+    },
+    {
+      "entity_id": "auto_lights.bathroom_lights",
+      "friendly_name": "Automatic lights for the Bathroom Lights",
+      "automations": [
+        "automation.bathroom_motion_on",
+        "automation.bathroom_motion_off"
+      ],
+      "sensors": "motion sensor"
+    },
+    {
+      "entity_id": "auto_lights.patio_string_lights",
+      "friendly_name": "Automatic lights for the Patio String Lights",
+      "automations": [
+        "automation.patio_motion_on",
+        "automation.patio_motion_off"
+      ],
+      "sensors": "motion sensor"
+    }
+  ],
+  "auto_lights_all": {
+    "entity_id": "auto_lights.all",
+    "friendly_name": "All automatic lights",
+    "automations": [
+      "automation.hallway_motion_on",
+      "automation.hallway_motion_off",
+      "automation.front_door_hallway_on",
+      "automation.bathroom_motion_on",
+      "automation.bathroom_motion_off",
+      "automation.patio_motion_on",
+      "automation.patio_motion_off"
+    ],
+    "sensors": "motion and door sensors"
+  },
+  "adaptive_lighting_switches": [
+    {
+      "entity_id": "switch.adaptive_lighting_home",
+      "friendly_name": "Adaptive Lighting: Home"
+    }
+  ],
+  "catalog_entity_order": [
+    "scene.movie_night",
+    "scene.bright_morning",
+    "scene.cozy_evening",
+    "humidifier.living_room_humidifier",
+    "weather.home_weather_current",
+    "weather.home_weather_hourly",
+    "weather.home_weather_daily",
+    "media_player.living_room_tv",
+    "media_player.living_room_speaker",
+    "media_player.kitchen_speaker",
+    "vacuum.robot_vacuum",
+    "switch.night_mode",
+    "switch.coffee_maker",
+    "switch.patio_camera",
+    "light.living_room_floor_lamp",
+    "light.living_room_tv_backlight",
+    "light.kitchen_spotlight_1",
+    "light.kitchen_spotlight_2",
+    "light.kitchen_spotlight_3",
+    "light.kitchen_spotlight_4",
+    "light.kitchen_spotlights",
+    "light.dining_room_chandelier",
+    "light.dining_room_lamp",
+    "light.bedroom_left_nightstand",
+    "light.bedroom_right_nightstand",
+    "light.bedroom_nightstands",
+    "light.bedroom_ceiling",
+    "light.office_desk_lamp",
+    "light.office_bookshelf_light",
+    "light.hallway_ceiling_1",
+    "light.hallway_ceiling_2",
+    "light.hallway_lights",
+    "light.bathroom_vanity_1",
+    "light.bathroom_vanity_2",
+    "light.bathroom_shower_light",
+    "light.bathroom_lights",
+    "light.patio_string_lights",
+    "living_room",
+    "kitchen",
+    "dining_room",
+    "bedroom",
+    "office",
+    "hallway",
+    "bathroom",
+    "patio",
+    "all_lights",
+    "domain.humidifier",
+    "domain.media_player",
+    "domain.vacuum",
+    "auto_lights.hallway_lights",
+    "auto_lights.bathroom_lights",
+    "auto_lights.patio_string_lights",
+    "auto_lights.all",
+    "domain.automation"
+  ]
+}

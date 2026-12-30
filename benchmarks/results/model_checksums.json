@@ -1,0 +1,59 @@
+{
+  "bundles": [
+    {
+      "key": "trigger",
+      "subdir": "agentic/trigger",
+      "base": "jhu-clsp/ettin-encoder-17m",
+      "weights_file": "trigger.onnx.data",
+      "size_mb": 68.3,
+      "sha256": "4c79ae2c401c95d189955d43a69e730933b95e7eddfa15ef18d20a023f57d2ce",
+      "parity_max_diff": 5.25e-06
+    },
+    {
+      "key": "step_planner",
+      "subdir": "agentic/stepper",
+      "base": "jhu-clsp/ettin-encoder-32m",
+      "weights_file": "stepper.onnx.data",
+      "size_mb": 131.2,
+      "sha256": "5fdcdaa20718535e7308fd8710b308dcac89631b8e90099d770505f3a6fe759f",
+      "parity_max_diff": 9.48e-06
+    },
+    {
+      "key": "param_selector",
+      "subdir": "agentic/set_state",
+      "base": "jhu-clsp/ettin-encoder-32m",
+      "weights_file": "set_state.onnx.data",
+      "size_mb": 134.6,
+      "sha256": "e6053c538ecabce292ef9766f4a5ec3fdf6d649c2b7ceedf66f7921ac3dba01f",
+      "parity_max_diff": 5.955e-05
+    },
+    {
+      "key": "readout_selector",
+      "subdir": "agentic/speak_state",
+      "base": "jhu-clsp/ettin-encoder-17m",
+      "weights_file": "speak_state.onnx.data",
+      "size_mb": 70.1,
+      "sha256": "0af5060472d30614a147191ea6c09f6263b037e672115272a3c4609345b1c89d",
+      "parity_max_diff": 2.12e-06
+    },
+    {
+      "key": "cascade_entity",
+      "subdir": "cascade/entity",
+      "base": "jhu-clsp/ettin-encoder-32m",
+      "weights_file": "entity.onnx.data",
+      "size_mb": 261.8,
+      "sha256": "01838d8e067ff50252de69a9b5bf42f022b19ad547c870e44efbce5a23632bf4",
+      "parity_max_diff": 2.027e-05
+    },
+    {
+      "key": "cascade_action",
+      "subdir": "cascade/action",
+      "base": "jhu-clsp/ettin-encoder-32m",
+      "weights_file": "action.onnx.data",
+      "size_mb": 134.6,
+      "sha256": "edbc7646747dafb8fb98e8e336cc9b0e85eaab5cba94578785df9c78da2ec8f5",
+      "parity_max_diff": 0.00049138
+    }
+  ],
+  "verified_all": true
+}

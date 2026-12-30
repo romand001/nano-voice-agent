@@ -1,0 +1,176 @@
+{
+  "agentic": {
+    "using_mock_models": false,
+    "presets_passed": 9,
+    "presets": [
+      {
+        "label": "Direct",
+        "command": "turn on the office desk lamp and make it warm",
+        "trigger_action": "execute_now",
+        "n_steps": 2,
+        "reply": "",
+        "total_ms": 106.09,
+        "n_state_diffs": 1
+      },
+      {
+        "label": "Relative",
+        "command": "make the kitchen lights brighter",
+        "trigger_action": "execute_now",
+        "n_steps": 3,
+        "reply": "",
+        "total_ms": 145.01,
+        "n_state_diffs": 1
+      },
+      {
+        "label": "Conditional",
+        "command": "if the living room TV is on, pause it",
+        "trigger_action": "execute_now",
+        "n_steps": 2,
+        "reply": "",
+        "total_ms": 68.81,
+        "n_state_diffs": 0
+      },
+      {
+        "label": "Compound",
+        "command": "turn off the patio string lights and set the humidifier to 50 percent",
+        "trigger_action": "execute_now",
+        "n_steps": 3,
+        "reply": "",
+        "total_ms": 140.95,
+        "n_state_diffs": 2
+      },
+      {
+        "label": "Status",
+        "command": "is the patio camera paused?",
+        "trigger_action": "execute_now",
+        "n_steps": 2,
+        "reply": "Patio Camera is on and active.",
+        "total_ms": 77.43,
+        "n_state_diffs": 0
+      },
+      {
+        "label": "Media Query",
+        "command": "play Interstellar soundtrack on Spotify on the living room speaker",
+        "trigger_action": "execute_now",
+        "n_steps": 2,
+        "reply": "",
+        "total_ms": 108.05,
+        "n_state_diffs": 1
+      },
+      {
+        "label": "Timer",
+        "command": "set a 5 minute pasta timer",
+        "trigger_action": "execute_now",
+        "n_steps": 2,
+        "reply": "Timer set for 5 minutes, at 11:47 PM.",
+        "total_ms": 156.63,
+        "n_state_diffs": 0
+      },
+      {
+        "label": "Weather",
+        "command": "what's the weather like right now?",
+        "trigger_action": "execute_now",
+        "n_steps": 2,
+        "reply": "It's currently 23 degrees and feels like 24.1 degrees. Cloud cover is 85 percent. There is a 20 percent chance of rain.",
+        "total_ms": 79.17,
+        "n_state_diffs": 0
+      },
+      {
+        "label": "Accidental",
+        "command": "oh sorry I wasn't talking to you",
+        "trigger_action": "accidental",
+        "n_steps": 1,
+        "reply": "",
+        "total_ms": 3.41,
+        "n_state_diffs": 0
+      }
+    ]
+  },
+  "cascade": {
+    "using_mock_models": false,
+    "presets_passed": 9,
+    "presets": [
+      {
+        "label": "Direct",
+        "command": "turn on the office desk lamp and make it warm",
+        "trigger_action": "execute_now",
+        "n_steps": 3,
+        "reply": "",
+        "total_ms": 50.79,
+        "n_state_diffs": 1
+      },
+      {
+        "label": "Relative",
+        "command": "make the kitchen lights brighter",
+        "trigger_action": "execute_now",
+        "n_steps": 3,
+        "reply": "",
+        "total_ms": 49.63,
+        "n_state_diffs": 4
+      },
+      {
+        "label": "Conditional",
+        "command": "if the living room TV is on, pause it",
+        "trigger_action": "execute_now",
+        "n_steps": 3,
+        "reply": "",
+        "total_ms": 62.99,
+        "n_state_diffs": 1
+      },
+      {
+        "label": "Compound",
+        "command": "turn off the patio string lights and set the humidifier to 50 percent",
+        "trigger_action": "execute_now",
+        "n_steps": 6,
+        "reply": "",
+        "total_ms": 67.19,
+        "n_state_diffs": 2
+      },
+      {
+        "label": "Status",
+        "command": "is the patio camera paused?",
+        "trigger_action": "execute_now",
+        "n_steps": 3,
+        "reply": "Patio Camera is on and active.",
+        "total_ms": 42.69,
+        "n_state_diffs": 0
+      },
+      {
+        "label": "Media Query",
+        "command": "play Interstellar soundtrack on Spotify on the living room speaker",
+        "trigger_action": "execute_now",
+        "n_steps": 6,
+        "reply": "",
+        "total_ms": 93.41,
+        "n_state_diffs": 2
+      },
+      {
+        "label": "Timer",
+        "command": "set a 5 minute pasta timer",
+        "trigger_action": "execute_now",
+        "n_steps": 3,
+        "reply": "Timer set for 5 minutes, at 11:47 PM.",
+        "total_ms": 113.5,
+        "n_state_diffs": 0
+      },
+      {
+        "label": "Weather",
+        "command": "what's the weather like right now?",
+        "trigger_action": "execute_now",
+        "n_steps": 3,
+        "reply": "It's currently 23 degrees and feels like 24.1 degrees. Cloud cover is 85 percent. There is a 20 percent chance of rain.",
+        "total_ms": 27.6,
+        "n_state_diffs": 0
+      },
+      {
+        "label": "Accidental",
+        "command": "oh sorry I wasn't talking to you",
+        "trigger_action": "accidental",
+        "n_steps": 1,
+        "reply": "",
+        "total_ms": 3.21,
+        "n_state_diffs": 0
+      }
+    ]
+  }
+}

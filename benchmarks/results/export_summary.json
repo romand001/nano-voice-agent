@@ -1,0 +1,291 @@
+{
+  "agentic_source_dir": "agentic_compressed_dagger",
+  "models": {
+    "trigger": {
+      "dir": "C:\\code\\nano-voice-agent\\data\\exported\\agentic\\trigger",
+      "benchmark": {
+        "seq_16": {
+          "p50_ms": 0.986,
+          "p95_ms": 1.08
+        },
+        "seq_48": {
+          "p50_ms": 1.487,
+          "p95_ms": 1.576
+        }
+      },
+      "parity_max_diff": 5.25e-06
+    },
+    "stepper_compressed": {
+      "dir": "C:\\code\\nano-voice-agent\\data\\exported\\agentic\\stepper",
+      "benchmark_ms": {
+        "home_20_p50_ms": 18.05,
+        "home_20_p95_ms": 19.45,
+        "home_40_p50_ms": 39.86,
+        "home_40_p95_ms": 45.51,
+        "home_64_cmp_p50_ms": 35.3,
+        "home_64_cmp_p95_ms": 37.98,
+        "home_64_std_p50_ms": 73.49,
+        "home_64_std_p95_ms": 77.86
+      },
+      "context_mode": "compressed"
+    },
+    "set_state": {
+      "dir": "C:\\code\\nano-voice-agent\\data\\exported\\agentic\\set_state",
+      "benchmark_ms": {
+        "set_light_p50_ms": 17.5,
+        "set_light_p95_ms": 19.45,
+        "set_media_p50_ms": 28.19,
+        "set_media_p95_ms": 31.07,
+        "set_timer_p50_ms": 90.35,
+        "set_timer_p95_ms": 93.3
+      },
+      "context_mode": "compressed"
+    },
+    "speak_state": {
+      "dir": "C:\\code\\nano-voice-agent\\data\\exported\\agentic\\speak_state",
+      "benchmark_ms": {
+        "speak_light_p50_ms": 4.54,
+        "speak_light_p95_ms": 4.85,
+        "speak_humidifier_p50_ms": 5.74,
+        "speak_humidifier_p95_ms": 6.13
+      },
+      "context_mode": "compressed"
+    },
+    "stepper_standard": {
+      "dir": "C:\\code\\nano-voice-agent\\data\\exported\\agentic_standard\\stepper",
+      "benchmark_ms": {
+        "home_20_p50_ms": 18.3,
+        "home_20_p95_ms": 20.4,
+        "home_40_p50_ms": 40.72,
+        "home_40_p95_ms": 46.21,
+        "home_64_cmp_p50_ms": 36.07,
+        "home_64_cmp_p95_ms": 38.64,
+        "home_64_std_p50_ms": 72.57,
+        "home_64_std_p95_ms": 77.11
+      },
+      "context_mode": "standard"
+    },
+    "cascade_entity": {
+      "dir": "C:\\code\\nano-voice-agent\\data\\exported\\cascade\\entity",
+      "benchmark_ms": {
+        "query_32_p50_ms": 3.26,
+        "query_32_p95_ms": 3.57,
+        "query_64_p50_ms": 4.56,
+        "query_64_p95_ms": 4.75,
+        "rerank_k6_128_p50_ms": 9.18,
+        "rerank_k6_128_p95_ms": 9.4,
+        "rerank_k6_192_p50_ms": 13.06,
+        "rerank_k6_192_p95_ms": 13.43
+      },
+      "parity_max_diff": 2.027e-05
+    },
+    "cascade_action": {
+      "dir": "C:\\code\\nano-voice-agent\\data\\exported\\cascade\\action",
+      "benchmark_ms": {
+        "act_light_p50_ms": 18.12,
+        "act_light_p95_ms": 18.52,
+        "act_media_p50_ms": 28.52,
+        "act_media_p95_ms": 29.07,
+        "act_timer_p50_ms": 98.31,
+        "act_timer_p95_ms": 125.36
+      },
+      "parity_max_diff": 0.00049138
+    }
+  },
+  "agentic_test_eval_summary": {
+    "total": 400,
+    "passed": 361,
+    "success_rate": 0.9025,
+    "world_match": 0.9175,
+    "speech_match": 0.9825,
+    "zero_unintended": 0.99,
+    "avg_ms_per_episode": 106.49,
+    "avg_reward": 0.8908
+  },
+  "cascade_test_eval_summary": {
+    "episodes": 400,
+    "overall_pass": 0.945,
+    "world_match": 0.9575,
+    "speech_match": 0.98,
+    "unintended_write_rate": 0.02,
+    "episode_p50_ms": 43.46,
+    "episode_p95_ms": 96.19
+  },
+  "demo_session_smoke": {
+    "agentic": {
+      "using_mock_models": false,
+      "presets_passed": 9,
+      "presets": [
+        {
+          "label": "Direct",
+          "command": "turn on the office desk lamp and make it warm",
+          "trigger_action": "execute_now",
+          "n_steps": 2,
+          "reply": "",
+          "total_ms": 110.93,
+          "n_state_diffs": 1
+        },
+        {
+          "label": "Relative",
+          "command": "make the kitchen lights brighter",
+          "trigger_action": "execute_now",
+          "n_steps": 3,
+          "reply": "",
+          "total_ms": 149.26,
+          "n_state_diffs": 1
+        },
+        {
+          "label": "Conditional",
+          "command": "if the living room TV is on, pause it",
+          "trigger_action": "execute_now",
+          "n_steps": 2,
+          "reply": "",
+          "total_ms": 70.23,
+          "n_state_diffs": 0
+        },
+        {
+          "label": "Compound",
+          "command": "turn off the patio string lights and set the humidifier to 50 percent",
+          "trigger_action": "execute_now",
+          "n_steps": 3,
+          "reply": "",
+          "total_ms": 141.3,
+          "n_state_diffs": 2
+        },
+        {
+          "label": "Status",
+          "command": "is the patio camera paused?",
+          "trigger_action": "execute_now",
+          "n_steps": 2,
+          "reply": "Patio Camera is on and active.",
+          "total_ms": 79.91,
+          "n_state_diffs": 0
+        },
+        {
+          "label": "Media Query",
+          "command": "play Interstellar soundtrack on Spotify on the living room speaker",
+          "trigger_action": "execute_now",
+          "n_steps": 2,
+          "reply": "",
+          "total_ms": 107.73,
+          "n_state_diffs": 1
+        },
+        {
+          "label": "Timer",
+          "command": "set a 5 minute pasta timer",
+          "trigger_action": "execute_now",
+          "n_steps": 2,
+          "reply": "Timer set for 5 minutes, at 11:41 PM.",
+          "total_ms": 154.51,
+          "n_state_diffs": 0
+        },
+        {
+          "label": "Weather",
+          "command": "what's the weather like right now?",
+          "trigger_action": "execute_now",
+          "n_steps": 2,
+          "reply": "Humidity is 69 percent.",
+          "total_ms": 75.79,
+          "n_state_diffs": 0
+        },
+        {
+          "label": "Accidental",
+          "command": "oh sorry I wasn't talking to you",
+          "trigger_action": "accidental",
+          "n_steps": 1,
+          "reply": "",
+          "total_ms": 3.25,
+          "n_state_diffs": 0
+        }
+      ]
+    },
+    "cascade": {
+      "using_mock_models": false,
+      "presets_passed": 9,
+      "presets": [
+        {
+          "label": "Direct",
+          "command": "turn on the office desk lamp and make it warm",
+          "trigger_action": "execute_now",
+          "n_steps": 3,
+          "reply": "",
+          "total_ms": 51.09,
+          "n_state_diffs": 1
+        },
+        {
+          "label": "Relative",
+          "command": "make the kitchen lights brighter",
+          "trigger_action": "execute_now",
+          "n_steps": 3,
+          "reply": "",
+          "total_ms": 51.23,
+          "n_state_diffs": 4
+        },
+        {
+          "label": "Conditional",
+          "command": "if the living room TV is on, pause it",
+          "trigger_action": "execute_now",
+          "n_steps": 3,
+          "reply": "",
+          "total_ms": 63.36,
+          "n_state_diffs": 1
+        },
+        {
+          "label": "Compound",
+          "command": "turn off the patio string lights and set the humidifier to 50 percent",
+          "trigger_action": "execute_now",
+          "n_steps": 6,
+          "reply": "",
+          "total_ms": 68.55,
+          "n_state_diffs": 2
+        },
+        {
+          "label": "Status",
+          "command": "is the patio camera paused?",
+          "trigger_action": "execute_now",
+          "n_steps": 3,
+          "reply": "Patio Camera is on and active.",
+          "total_ms": 43.09,
+          "n_state_diffs": 0
+        },
+        {
+          "label": "Media Query",
+          "command": "play Interstellar soundtrack on Spotify on the living room speaker",
+          "trigger_action": "execute_now",
+          "n_steps": 6,
+          "reply": "",
+          "total_ms": 94.16,
+          "n_state_diffs": 2
+        },
+        {
+          "label": "Timer",
+          "command": "set a 5 minute pasta timer",
+          "trigger_action": "execute_now",
+          "n_steps": 3,
+          "reply": "Timer set for 5 minutes, at 11:41 PM.",
+          "total_ms": 115.48,
+          "n_state_diffs": 0
+        },
+        {
+          "label": "Weather",
+          "command": "what's the weather like right now?",
+          "trigger_action": "execute_now",
+          "n_steps": 3,
+          "reply": "Humidity is 69 percent.",
+          "total_ms": 27.24,
+          "n_state_diffs": 0
+        },
+        {
+          "label": "Accidental",
+          "command": "oh sorry I wasn't talking to you",
+          "trigger_action": "accidental",
+          "n_steps": 1,
+          "reply": "",
+          "total_ms": 2.98,
+          "n_state_diffs": 0
+        }
+      ]
+    }
+  },
+  "total_sec": 201.57
+}

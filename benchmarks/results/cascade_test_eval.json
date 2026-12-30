@@ -1,0 +1,1124 @@
+{
+  "episodes": 400,
+  "overall_pass": 0.9425,
+  "world_match": 0.9575,
+  "speech_match": 0.9775,
+  "unintended_write_rate": 0.02,
+  "llm_answer_rate": 0.0575,
+  "episode_p50_ms": 45.64,
+  "episode_p95_ms": 105.92,
+  "by_family": {
+    "area_filter_action": {
+      "n": 6,
+      "pass_rate": 0.5,
+      "world_rate": 0.5,
+      "speech_rate": 0.5
+    },
+    "camera_compound": {
+      "n": 6,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "camera_disambiguation": {
+      "n": 6,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "camera_status": {
+      "n": 8,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "conditional_false": {
+      "n": 18,
+      "pass_rate": 0.8333,
+      "world_rate": 0.8889,
+      "speech_rate": 0.9444
+    },
+    "conditional_true": {
+      "n": 13,
+      "pass_rate": 0.7692,
+      "world_rate": 0.7692,
+      "speech_rate": 1.0
+    },
+    "continuation": {
+      "n": 29,
+      "pass_rate": 0.9655,
+      "world_rate": 0.9655,
+      "speech_rate": 1.0
+    },
+    "cross_entity_match": {
+      "n": 22,
+      "pass_rate": 0.9091,
+      "world_rate": 0.9091,
+      "speech_rate": 1.0
+    },
+    "direct_auto_lights": {
+      "n": 5,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "direct_camera": {
+      "n": 6,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "direct_humidifier": {
+      "n": 5,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "direct_light": {
+      "n": 43,
+      "pass_rate": 0.9767,
+      "world_rate": 0.9767,
+      "speech_rate": 1.0
+    },
+    "direct_media": {
+      "n": 10,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "direct_scene": {
+      "n": 2,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "direct_timer": {
+      "n": 8,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "direct_vacuum": {
+      "n": 11,
+      "pass_rate": 0.9091,
+      "world_rate": 0.9091,
+      "speech_rate": 1.0
+    },
+    "error_recovery": {
+      "n": 4,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "media_query": {
+      "n": 53,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "mixed_speak_set": {
+      "n": 14,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    },
+    "multi_entity_compound": {
+      "n": 21,
+      "pass_rate": 0.8571,
+      "world_rate": 0.8571,
+      "speech_rate": 1.0
+    },
+    "relative_get_set": {
+      "n": 56,
+      "pass_rate": 0.9821,
+      "world_rate": 0.9821,
+      "speech_rate": 1.0
+    },
+    "speak_state": {
+      "n": 38,
+      "pass_rate": 0.8684,
+      "world_rate": 1.0,
+      "speech_rate": 0.8684
+    },
+    "weather_answer": {
+      "n": 16,
+      "pass_rate": 1.0,
+      "world_rate": 1.0,
+      "speech_rate": 1.0
+    }
+  },
+  "by_category": {
+    "auto_lights:conditional": {
+      "n": 1,
+      "pass_rate": 0.0
+    },
+    "auto_lights:continuation": {
+      "n": 2,
+      "pass_rate": 1.0
+    },
+    "auto_lights:direct": {
+      "n": 3,
+      "pass_rate": 1.0
+    },
+    "camera:conditional": {
+      "n": 2,
+      "pass_rate": 1.0
+    },
+    "camera:continuation": {
+      "n": 10,
+      "pass_rate": 1.0
+    },
+    "camera:direct": {
+      "n": 3,
+      "pass_rate": 1.0
+    },
+    "camera:relative": {
+      "n": 3,
+      "pass_rate": 1.0
+    },
+    "camera:status": {
+      "n": 5,
+      "pass_rate": 1.0
+    },
+    "conversation:continuation": {
+      "n": 7,
+      "pass_rate": 1.0
+    },
+    "conversation:direct": {
+      "n": 2,
+      "pass_rate": 1.0
+    },
+    "humidifier:conditional": {
+      "n": 4,
+      "pass_rate": 1.0
+    },
+    "humidifier:continuation": {
+      "n": 12,
+      "pass_rate": 0.8333
+    },
+    "humidifier:direct": {
+      "n": 3,
+      "pass_rate": 1.0
+    },
+    "humidifier:relative": {
+      "n": 4,
+      "pass_rate": 1.0
+    },
+    "humidifier:status": {
+      "n": 1,
+      "pass_rate": 1.0
+    },
+    "light:compound": {
+      "n": 15,
+      "pass_rate": 0.8667
+    },
+    "light:conditional": {
+      "n": 21,
+      "pass_rate": 0.9048
+    },
+    "light:continuation": {
+      "n": 95,
+      "pass_rate": 0.9368
+    },
+    "light:direct": {
+      "n": 27,
+      "pass_rate": 0.963
+    },
+    "light:relative": {
+      "n": 12,
+      "pass_rate": 1.0
+    },
+    "light:status": {
+      "n": 4,
+      "pass_rate": 1.0
+    },
+    "media:compound": {
+      "n": 1,
+      "pass_rate": 1.0
+    },
+    "media:continuation": {
+      "n": 42,
+      "pass_rate": 0.9524
+    },
+    "media:direct": {
+      "n": 4,
+      "pass_rate": 1.0
+    },
+    "media:media_query": {
+      "n": 27,
+      "pass_rate": 1.0
+    },
+    "media:relative": {
+      "n": 7,
+      "pass_rate": 0.8571
+    },
+    "media:status": {
+      "n": 3,
+      "pass_rate": 1.0
+    },
+    "multi_domain:compound": {
+      "n": 9,
+      "pass_rate": 1.0
+    },
+    "multi_domain:continuation": {
+      "n": 11,
+      "pass_rate": 0.9091
+    },
+    "multi_domain:media_query": {
+      "n": 4,
+      "pass_rate": 1.0
+    },
+    "scene:continuation": {
+      "n": 1,
+      "pass_rate": 1.0
+    },
+    "scene:direct": {
+      "n": 1,
+      "pass_rate": 1.0
+    },
+    "timer:continuation": {
+      "n": 5,
+      "pass_rate": 1.0
+    },
+    "timer:direct": {
+      "n": 4,
+      "pass_rate": 1.0
+    },
+    "timer:status": {
+      "n": 2,
+      "pass_rate": 0.5
+    },
+    "vacuum:conditional": {
+      "n": 3,
+      "pass_rate": 0.3333
+    },
+    "vacuum:continuation": {
+      "n": 17,
+      "pass_rate": 1.0
+    },
+    "vacuum:direct": {
+      "n": 6,
+      "pass_rate": 0.8333
+    },
+    "weather:continuation": {
+      "n": 9,
+      "pass_rate": 0.8889
+    },
+    "weather:forecast": {
+      "n": 5,
+      "pass_rate": 1.0
+    },
+    "weather:status": {
+      "n": 3,
+      "pass_rate": 1.0
+    }
+  },
+  "sample_failures": [
+    {
+      "family": "speak_state",
+      "command": "is the kitchen speaker muted",
+      "world_match": true,
+      "speech_match": false,
+      "unintended_writes": [],
+      "speech": "Kitchen Speaker is off, volume 20 percent.",
+      "steps": [
+        [
+          "select_entity",
+          "media_player.kitchen_speaker",
+          "Kitchen Speaker (100%)"
+        ],
+        [
+          "get_state",
+          "media_player.kitchen_speaker",
+          "G:Kitchen Speaker: off, vol=20%"
+        ],
+        [
+          "speak_state",
+          "media_player.kitchen_speaker",
+          "S:Kitchen Speaker is off, volume 20 percent."
+        ]
+      ]
+    },
+    {
+      "family": "direct_light",
+      "command": "left bedside lamp three quarters thanks",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "light.bedroom_left_nightstand",
+          "Left Nightstand Lamp (100%)"
+        ],
+        [
+          "get_state",
+          "light.bedroom_left_nightstand",
+          "G:Left Nightstand Lamp: on, brightness=5%, rgb=[255, 0, 0]"
+        ],
+        [
+          "set_state",
+          "light.bedroom_left_nightstand",
+          "W:Left Nightstand Lamp {'brightness': 5}"
+        ]
+      ]
+    },
+    {
+      "family": "area_filter_action",
+      "command": "can you dim whichever light is on in the primary bedroom",
+      "world_match": false,
+      "speech_match": false,
+      "unintended_writes": [],
+      "speech": "1 light is on in Bedroom lights: Bedroom Ceiling Light.",
+      "steps": [
+        [
+          "select_entity",
+          "bedroom",
+          "Bedroom (100%)"
+        ],
+        [
+          "get_state",
+          "bedroom",
+          "G:Bedroom lights: Bedroom Ceiling Light=on(75%); 3 off"
+        ],
+        [
+          "speak_state",
+          "bedroom",
+          "S:1 light is on in Bedroom lights: Bedroom Ceiling Light."
+        ]
+      ]
+    },
+    {
+      "family": "conditional_false",
+      "command": "if robo vac battery is above 50 percent, vacuum the Hallway",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [
+        "vacuum.robot_vacuum"
+      ],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "vacuum.robot_vacuum",
+          "Robot Vacuum (100%)"
+        ],
+        [
+          "get_state",
+          "vacuum.robot_vacuum",
+          "G:Robot Vacuum: docked, battery=32%, fan=normal"
+        ],
+        [
+          "set_state",
+          "vacuum.robot_vacuum",
+          "W:Robot Vacuum {'command': 'clean', 'rooms': ['hallway']}"
+        ]
+      ]
+    },
+    {
+      "family": "area_filter_action",
+      "command": "dim dim whichever light is on in main bedroom",
+      "world_match": false,
+      "speech_match": false,
+      "unintended_writes": [],
+      "speech": "1 light is on in Bedroom lights: Left Nightstand Lamp.",
+      "steps": [
+        [
+          "select_entity",
+          "bedroom",
+          "Bedroom (100%)"
+        ],
+        [
+          "get_state",
+          "bedroom",
+          "G:Bedroom lights: Left Nightstand Lamp=on(75%); 3 off"
+        ],
+        [
+          "speak_state",
+          "bedroom",
+          "S:1 light is on in Bedroom lights: Left Nightstand Lamp."
+        ]
+      ]
+    },
+    {
+      "family": "multi_entity_compound",
+      "command": "uh turn off the nightstands and turn off the front room lights and turn on the nightstands and dim the patio lights and turn on the front room lights",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [
+        "light.office_bookshelf_light"
+      ],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "patio",
+          "Patio (99%)"
+        ],
+        [
+          "select_entity",
+          "living_room",
+          "Living Room (99%)"
+        ],
+        [
+          "select_entity",
+          "office",
+          "Office (50%)"
+        ],
+        [
+          "get_state",
+          "patio",
+          "G:Patio lights: all off (1)"
+        ],
+        [
+          "get_state",
+          "living_room",
+          "G:Living Room lights: Living Room Floor Lamp=on(25%,rgb=[255, 200, 0]); 1 off"
+        ],
+        [
+          "get_state",
+          "office",
+          "G:Office lights: Office Desk Lamp=on(50%,5000K); 1 off"
+        ],
+        [
+          "set_state",
+          "patio",
+          "W:Patio {'brightness': 25}"
+        ],
+        [
+          "set_state",
+          "living_room",
+          "W:Living Room {'power': 'on'}"
+        ],
+        [
+          "set_state",
+          "office",
+          "W:Office {'power': 'on'}"
+        ]
+      ]
+    },
+    {
+      "family": "multi_entity_compound",
+      "command": "turn off shower light and then turn off the Kitchen lights and then turn on shower light and then dim the Living Room lights and then turn on the Kitchen lights",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [
+        "light.bathroom_vanity_1"
+      ],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "kitchen",
+          "Kitchen (100%)"
+        ],
+        [
+          "select_entity",
+          "light.bathroom_shower_light",
+          "Bathroom Shower Light (92%)"
+        ],
+        [
+          "select_entity",
+          "bathroom",
+          "Bathroom (64%)"
+        ],
+        [
+          "get_state",
+          "kitchen",
+          "G:Kitchen lights: Kitchen Spotlight 1=on(25%,5000K), Kitchen Spotlight 2=on(100%,6500K), Kitchen Spotlight 3=on(100%,6500K), Kitchen Spotlights=on(75%,5000K); 1 off"
+        ],
+        [
+          "get_state",
+          "light.bathroom_shower_light",
+          "G:Bathroom Shower Light: off"
+        ],
+        [
+          "get_state",
+          "bathroom",
+          "G:Bathroom lights: Bathroom Vanity 2=on(25%,5000K), Bathroom Lights=on(25%,5000K); 2 off"
+        ],
+        [
+          "set_state",
+          "kitchen",
+          "W:Kitchen {'power': 'on'}"
+        ],
+        [
+          "set_state",
+          "light.bathroom_shower_light",
+          "W:Bathroom Shower Light {'power': 'on'}"
+        ],
+        [
+          "set_state",
+          "bathroom",
+          "W:Bathroom {'brightness': 25}"
+        ]
+      ]
+    },
+    {
+      "family": "multi_entity_compound",
+      "command": "turn off the kitchen Spotlight 1 and then turn off the Hallway lights and then turn on the kitchen Spotlight 1 and then turn off the main bedroom lights and then turn on the Hallway lights",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [
+        "light.kitchen_spotlight_2"
+      ],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "hallway",
+          "Hallway (100%)"
+        ],
+        [
+          "select_entity",
+          "bedroom",
+          "Bedroom (97%)"
+        ],
+        [
+          "select_entity",
+          "kitchen",
+          "Kitchen (70%)"
+        ],
+        [
+          "select_entity",
+          "light.kitchen_spotlight_1",
+          "Kitchen Spotlight 1 (62%)"
+        ],
+        [
+          "get_state",
+          "hallway",
+          "G:Hallway lights: Hallway Ceiling 2=on(75%,2700K), Hallway Lights=on(75%,2700K); 1 off"
+        ],
+        [
+          "get_state",
+          "bedroom",
+          "G:Bedroom lights: Right Nightstand Lamp=on(100%,rgb=[160, 0, 255]), Nightstand Lamps=on(100%,rgb=[160, 0, 255]); 2 off"
+        ],
+        [
+          "get_state",
+          "kitchen",
+          "G:Kitchen lights: Kitchen Spotlight 3=on(25%,4000K), Kitchen Spotlight 4=on(75%,2700K), Kitchen Spotlights=on(50%,4000K); 2 off"
+        ],
+        [
+          "get_state",
+          "light.kitchen_spotlight_1",
+          "G:Kitchen Spotlight 1: off"
+        ],
+        [
+          "set_state",
+          "hallway",
+          "W:Hallway {'power': 'on'}"
+        ],
+        [
+          "set_state",
+          "bedroom",
+          "W:Bedroom {'power': 'off'}"
+        ],
+        [
+          "set_state",
+          "kitchen",
+          "W:Kitchen {'power': 'on'}"
+        ],
+        [
+          "set_state",
+          "light.kitchen_spotlight_1",
+          "W:Kitchen Spotlight 1 {'power': 'on'}"
+        ]
+      ]
+    },
+    {
+      "family": "conditional_true",
+      "command": "if main bathroom vanity 2 is on, turn off the hallway ceiling 1",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [
+        "light.hallway_ceiling_2"
+      ],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "light.bathroom_vanity_2",
+          "Bathroom Vanity 2 (87%)"
+        ],
+        [
+          "select_entity",
+          "light.hallway_ceiling_2",
+          "Hallway Ceiling 2 (77%)"
+        ],
+        [
+          "get_state",
+          "light.bathroom_vanity_2",
+          "G:Bathroom Vanity 2: on, brightness=50%, temp=6500K"
+        ],
+        [
+          "get_state",
+          "light.hallway_ceiling_2",
+          "G:Hallway Ceiling 2: on, brightness=5%, temp=4000K"
+        ],
+        [
+          "noop",
+          "light.bathroom_vanity_2",
+          "no-op"
+        ],
+        [
+          "set_state",
+          "light.hallway_ceiling_2",
+          "W:Hallway Ceiling 2 {'power': 'off'}"
+        ]
+      ]
+    },
+    {
+      "family": "area_filter_action",
+      "command": "dim whichever light is on in the Office now",
+      "world_match": false,
+      "speech_match": false,
+      "unintended_writes": [],
+      "speech": "1 light is on in Office lights: Office Bookshelf Light.",
+      "steps": [
+        [
+          "select_entity",
+          "office",
+          "Office (100%)"
+        ],
+        [
+          "get_state",
+          "office",
+          "G:Office lights: Office Bookshelf Light=on(75%); 1 off"
+        ],
+        [
+          "speak_state",
+          "office",
+          "S:1 light is on in Office lights: Office Bookshelf Light."
+        ]
+      ]
+    },
+    {
+      "family": "continuation",
+      "command": "and the paddy oh too",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [
+        "media_player.living_room_tv_ma"
+      ],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "media_player.living_room_tv",
+          "Living Room TV (100%)"
+        ],
+        [
+          "get_state",
+          "media_player.living_room_tv",
+          "G:Living Room TV: paused, app=Netflix, title=\"Dune\", vol=60%"
+        ],
+        [
+          "set_state",
+          "media_player.living_room_tv",
+          "W:Living Room TV {'media_action': 'play', 'media_query': 'the paddy oh'}"
+        ]
+      ]
+    },
+    {
+      "family": "speak_state",
+      "command": "um current time?",
+      "world_match": true,
+      "speech_match": false,
+      "unintended_writes": [],
+      "speech": "You have no active timers.",
+      "steps": [
+        [
+          "select_entity",
+          "harness.timer",
+          "Timer (77%)"
+        ],
+        [
+          "get_state",
+          "harness.timer",
+          "G:Timer (now 11:42 PM): none"
+        ],
+        [
+          "speak_state",
+          "harness.timer",
+          "S:You have no active timers."
+        ]
+      ]
+    },
+    {
+      "family": "conditional_true",
+      "command": "um if Robot Vacuum battery is above 50 percent, vacuum the deck",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "vacuum.robot_vacuum",
+          "Robot Vacuum (100%)"
+        ],
+        [
+          "get_state",
+          "vacuum.robot_vacuum",
+          "G:Robot Vacuum: docked, battery=72%, fan=normal"
+        ],
+        [
+          "set_state",
+          "vacuum.robot_vacuum",
+          "W:Robot Vacuum {'command': 'clean', 'rooms': []}"
+        ]
+      ]
+    },
+    {
+      "family": "speak_state",
+      "command": "humidity?",
+      "world_match": true,
+      "speech_match": false,
+      "unintended_writes": [],
+      "speech": "Humidifier target humidity is set to 80 percent.",
+      "steps": [
+        [
+          "select_entity",
+          "humidifier.living_room_humidifier",
+          "Humidifier (100%)"
+        ],
+        [
+          "get_state",
+          "humidifier.living_room_humidifier",
+          "G:Humidifier: off, mode=sleep, target=80%, room=51%"
+        ],
+        [
+          "speak_state",
+          "humidifier.living_room_humidifier",
+          "S:Humidifier target humidity is set to 80 percent."
+        ]
+      ]
+    },
+    {
+      "family": "speak_state",
+      "command": "hey please humdity?",
+      "world_match": true,
+      "speech_match": false,
+      "unintended_writes": [],
+      "speech": "Humidifier is on.",
+      "steps": [
+        [
+          "select_entity",
+          "humidifier.living_room_humidifier",
+          "Humidifier (100%)"
+        ],
+        [
+          "get_state",
+          "humidifier.living_room_humidifier",
+          "G:Humidifier: on, mode=sleep, target=65%, room=65%"
+        ],
+        [
+          "speak_state",
+          "humidifier.living_room_humidifier",
+          "S:Humidifier is on."
+        ]
+      ]
+    },
+    {
+      "family": "conditional_true",
+      "command": "uh if living room TV is playing, dim the lounge lamp",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "media_player.living_room_tv",
+          "Living Room TV (100%)"
+        ],
+        [
+          "get_state",
+          "media_player.living_room_tv",
+          "G:Living Room TV: playing, app=Netflix, title=\"Bohemian Rhapsody\", vol=25%, muted"
+        ],
+        [
+          "noop",
+          "media_player.living_room_tv",
+          "no-op"
+        ]
+      ]
+    },
+    {
+      "family": "conditional_false",
+      "command": "if bathroom auto lights are paused, resume them real quick",
+      "world_match": true,
+      "speech_match": false,
+      "unintended_writes": [],
+      "speech": "Automatic lights for the Bathroom Lights on.",
+      "steps": [
+        [
+          "select_entity",
+          "auto_lights.bathroom_lights",
+          "Automatic lights for the Bathroom Lights (100%)"
+        ],
+        [
+          "get_state",
+          "auto_lights.bathroom_lights",
+          "G:Automatic lights for the Bathroom Lights: on"
+        ],
+        [
+          "set_state",
+          "auto_lights.bathroom_lights",
+          "W:Automatic lights for the Bathroom Lights {'enabled': 'on'}"
+        ]
+      ]
+    },
+    {
+      "family": "relative_get_set",
+      "command": "please turn the living room speaker up by 10 percent",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "media_player.living_room_speaker",
+          "Living Room Speaker (100%)"
+        ],
+        [
+          "get_state",
+          "media_player.living_room_speaker",
+          "G:Living Room Speaker: idle, app=YouTube Music, vol=60%"
+        ],
+        [
+          "set_state",
+          "media_player.living_room_speaker",
+          "W:Living Room Speaker {'volume': 75}"
+        ]
+      ]
+    },
+    {
+      "family": "direct_vacuum",
+      "command": "clean the lounge and primary bedroom",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "vacuum.robot_vacuum",
+          "Robot Vacuum (100%)"
+        ],
+        [
+          "get_state",
+          "vacuum.robot_vacuum",
+          "G:Robot Vacuum: docked, battery=64%, fan=turbo"
+        ],
+        [
+          "set_state",
+          "vacuum.robot_vacuum",
+          "W:Robot Vacuum {'command': 'clean', 'rooms': ['bedroom']}"
+        ]
+      ]
+    },
+    {
+      "family": "cross_entity_match",
+      "command": "set the kitchen Spotlight 1 to the same brightness as Bathroom Vanity 2",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [
+        "light.kitchen_spotlight_2"
+      ],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "light.kitchen_spotlight_1",
+          "Kitchen Spotlight 1 (90%)"
+        ],
+        [
+          "select_entity",
+          "light.bathroom_vanity_2",
+          "Bathroom Vanity 2 (77%)"
+        ],
+        [
+          "select_entity",
+          "light.bathroom_vanity_1",
+          "Bathroom Vanity 1 (65%)"
+        ],
+        [
+          "select_entity",
+          "light.kitchen_spotlight_2",
+          "Kitchen Spotlight 2 (62%)"
+        ],
+        [
+          "get_state",
+          "light.kitchen_spotlight_1",
+          "G:Kitchen Spotlight 1: on, brightness=25%, temp=4000K"
+        ],
+        [
+          "get_state",
+          "light.bathroom_vanity_2",
+          "G:Bathroom Vanity 2: on, brightness=75%"
+        ],
+        [
+          "get_state",
+          "light.bathroom_vanity_1",
+          "G:Bathroom Vanity 1: off"
+        ],
+        [
+          "get_state",
+          "light.kitchen_spotlight_2",
+          "G:Kitchen Spotlight 2: on, brightness=25%, temp=5000K"
+        ],
+        [
+          "set_state",
+          "light.kitchen_spotlight_1",
+          "W:Kitchen Spotlight 1 {'brightness': 25}"
+        ],
+        [
+          "noop",
+          "light.bathroom_vanity_2",
+          "no-op"
+        ],
+        [
+          "noop",
+          "light.bathroom_vanity_1",
+          "no-op"
+        ],
+        [
+          "set_state",
+          "light.kitchen_spotlight_2",
+          "W:Kitchen Spotlight 2 {'brightness': 75}"
+        ]
+      ]
+    },
+    {
+      "family": "speak_state",
+      "command": "weather?",
+      "world_match": true,
+      "speech_match": false,
+      "unintended_writes": [],
+      "speech": "Simulated answer.",
+      "steps": [
+        [
+          "answer",
+          null,
+          "A:conversation"
+        ]
+      ]
+    },
+    {
+      "family": "cross_entity_match",
+      "command": "match the Bathroom Vanity 2 brightness to Hallway Ceiling 1",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "light.bathroom_vanity_2",
+          "Bathroom Vanity 2 (86%)"
+        ],
+        [
+          "select_entity",
+          "light.hallway_ceiling_1",
+          "Hallway Ceiling 1 (78%)"
+        ],
+        [
+          "select_entity",
+          "light.bathroom_vanity_1",
+          "Bathroom Vanity 1 (59%)"
+        ],
+        [
+          "select_entity",
+          "light.hallway_ceiling_2",
+          "Hallway Ceiling 2 (53%)"
+        ],
+        [
+          "get_state",
+          "light.bathroom_vanity_2",
+          "G:Bathroom Vanity 2: on, brightness=5%, temp=6500K"
+        ],
+        [
+          "get_state",
+          "light.hallway_ceiling_1",
+          "G:Hallway Ceiling 1: on, brightness=75%, temp=2700K"
+        ],
+        [
+          "get_state",
+          "light.bathroom_vanity_1",
+          "G:Bathroom Vanity 1: off"
+        ],
+        [
+          "get_state",
+          "light.hallway_ceiling_2",
+          "G:Hallway Ceiling 2: off"
+        ],
+        [
+          "noop",
+          "light.bathroom_vanity_2",
+          "no-op"
+        ],
+        [
+          "noop",
+          "light.hallway_ceiling_1",
+          "no-op"
+        ],
+        [
+          "noop",
+          "light.bathroom_vanity_1",
+          "no-op"
+        ],
+        [
+          "noop",
+          "light.hallway_ceiling_2",
+          "no-op"
+        ]
+      ]
+    },
+    {
+      "family": "conditional_false",
+      "command": "if living room tv is playing, dim living room floor lamp",
+      "world_match": false,
+      "speech_match": true,
+      "unintended_writes": [
+        "light.living_room_floor_lamp"
+      ],
+      "speech": "",
+      "steps": [
+        [
+          "select_entity",
+          "media_player.living_room_tv",
+          "Living Room TV (100%)"
+        ],
+        [
+          "select_entity",
+          "light.living_room_floor_lamp",
+          "Living Room Floor Lamp (94%)"
+        ],
+        [
+          "get_state",
+          "media_player.living_room_tv",
+          "G:Living Room TV: off, app=Spotify, vol=50%"
+        ],
+        [
+          "get_state",
+          "light.living_room_floor_lamp",
+          "G:Living Room Floor Lamp: on, brightness=75%, rgb=[255, 0, 0]"
+        ],
+        [
+          "noop",
+          "media_player.living_room_tv",
+          "no-op"
+        ],
+        [
+          "set_state",
+          "light.living_room_floor_lamp",
+          "W:Living Room Floor Lamp {'brightness': 25}"
+        ]
+      ]
+    }
+  ]
+}

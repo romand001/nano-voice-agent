@@ -1,0 +1,121 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nano-voice-agent"
+version = "0.1.0"
+description = "Sub-100ms local agentic smart-home voice stack powered by 17M-32M encoder models, closed-loop RL, and multi-backend edge inference."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{name = "Darie Roman"}]
+requires-python = ">=3.11"
+keywords = [
+    "voice-assistant",
+    "agentic-ai",
+    "reinforcement-learning",
+    "grpo",
+    "cispo",
+    "dagger",
+    "openvino",
+    "onnx",
+    "edge-ai",
+    "smart-home",
+    "home-assistant",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.26",
+    "PyYAML>=6.0",
+    "tokenizers>=0.20",
+]
+
+[project.optional-dependencies]
+cpu = [
+    "onnxruntime>=1.19",
+    "openvino>=2025.0",
+]
+cuda = [
+    "onnxruntime-gpu>=1.19",
+]
+demo = [
+    "aiohttp>=3.10",
+    "huggingface-hub>=0.25",
+    "onnxruntime>=1.19",
+    "openvino>=2025.0",
+]
+ha = [
+    "aiohttp>=3.10",
+]
+llm = [
+    "aiohttp>=3.10",
+    "google-genai>=1.0",
+]
+speech = [
+    "sherpa-onnx>=1.10",
+    "kokoro>=0.9",
+    "soundfile>=0.12",
+]
+mic = [
+    "sounddevice>=0.5",
+]
+train = [
+    "torch>=2.4",
+    "transformers>=4.48",
+    "onnx>=1.16",
+    "onnxscript>=0.1",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+]
+mcp = [
+    "mcp>=1.0",
+    "psutil>=6.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "aiohttp>=3.10",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://romand001.github.io/nano-voice-agent/"
+Repository = "https://github.com/romand001/nano-voice-agent"
+Documentation = "https://romand001.github.io/nano-voice-agent/nano_voice_agent_technical_report.pdf"
+
+[project.scripts]
+nano-voice-agent = "nano_voice_agent.demo.cli:main"
+nano-voice-pipeline = "nano_voice_agent.mlops.cli:main"
+nano-voice-monitor = "nano_voice_agent.mlops.monitor:main"
+nano-voice-mcp = "nano_voice_agent.mlops.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["nano_voice_agent*"]
+
+[tool.setuptools.package-data]
+nano_voice_agent = [
+    "entities/*.txt",
+    "runtime/prompts/*.md",
+    "mlops/rubrics/*.md",
+    "demo/static/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "e2e: tests requiring a live Home Assistant instance or external API",
+    "slow: slow training or export integration tests",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

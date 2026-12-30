@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>nano-voice-agent Technical Report</title>
+<style>
+  @page { size: letter; margin: 0.46in 0.58in; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Inter, -apple-system, Arial, sans-serif;
+    color: #111827; font-size: 9pt; line-height: 1.42; margin: 0;
+  }
+  .title-block { border-bottom: 2px solid #1e293b; padding-bottom: 10px; margin-bottom: 12px; }
+  h1 { font-size: 17.5pt; line-height: 1.2; margin: 0 0 4px 0; letter-spacing: -0.02em; color: #0f172a; }
+  .subtitle { font-size: 10.2pt; font-style: italic; color: #475569; margin: 0 0 6px 0; }
+  .authors { font-size: 8.8pt; color: #334155; }
+  h2 { font-size: 11.6pt; margin: 14px 0 6px 0; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; page-break-after: avoid; }
+  h3 { font-size: 9.8pt; margin: 10px 0 4px 0; color: #1e293b; page-break-after: avoid; }
+  p { margin: 0 0 7px 0; text-align: left; }
+  ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 3.5px; }
+  .abstract {
+    background: #f8fafc; border-left: 3.5px solid #2563eb; padding: 9px 12px; margin: 9px 0 12px 0;
+    font-size: 9pt;
+  }
+  .callout {
+    background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 5px; padding: 8px 11px;
+    margin: 8px 0; font-size: 8.8pt; page-break-inside: avoid;
+  }
+  .note-box {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 5px; padding: 7px 10px;
+    margin: 8px 0; font-size: 8.6pt; color: #1e3a8a; page-break-inside: avoid;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 9px 0; font-size: 8.2pt; page-break-inside: avoid; }
+  th, td { padding: 3.1px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #f1f5f9; font-weight: 700; color: #334155; border-bottom: 1.5px solid #94a3b8; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .eq {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 6px 10px;
+    text-align: center; font-family: Georgia, serif; margin: 7px 0; font-size: 9.4pt;
+  }
+  code { font-family: Consolas, ui-monospace, monospace; font-size: 8.3pt; background: #f1f5f9; padding: 1px 3.5px; border-radius: 3px; color: #0f172a; }
+  .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 10px 0; page-break-inside: avoid; }
+  .code-card { border: 1px solid #cbd5e1; border-radius: 5px; background: #f8fafc; padding: 7px 9px; }
+  .code-card-title { font-size: 8.2pt; font-weight: 700; color: #334155; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  pre { margin: 0; font-family: Consolas, ui-monospace, monospace; font-size: 7.5pt; line-height: 1.38; white-space: pre-wrap; color: #1e293b; }
+  .fig { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin: 8px 0 10px 0; background: #ffffff; page-break-inside: avoid; text-align: center; }
+  .fig img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .fig-cap { font-size: 8.1pt; color: #475569; font-style: italic; margin-top: 5px; text-align: center; }
+  .keep { page-break-inside: avoid; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <h1>nano-voice-agent: Real-Time Local Smart-Home Voice Control with Small Encoders</h1>
+  <p class="subtitle">3-Stage Cascade vs. Agentic Loop on 17M–32M Encoders, Context Compression, 5-Algorithm RL, and Edge CPU/GPU/NPU Performance</p>
+  <div class="authors"><strong>Darie Roman</strong> · Apache-2.0 Open-Source Release · Synthetic Demo House Benchmark (<code>configs/demo_house_catalog.json</code>)</div>
+</div>
+
+<div class="abstract">
+  <strong>Summary.</strong> Large language models excel at open-ended tasks, but their local compute demands are excessive for
+  everyday smart-home voice control, where the action space is small and structured. <strong>nano-voice-agent</strong> replaces
+  cloud or large local LLMs with compact <code>17M</code>–<code>32M</code> encoder models (<code>jhu-clsp/ettin-encoder</code>) that
+  listen word by word and act in tens of milliseconds on consumer CPUs, GPUs, or NPUs. We build and compare two architectures over
+  one shared <code>Entity</code> model and offline simulator (<code>SimulatedHATools</code>): (1) a feed-forward
+  <strong>3-Stage Cascade</strong> built for speed and reliability when target devices are clear upfront, and (2) an iterative
+  <strong>Agentic Loop</strong> where a small encoder chooses when to inspect state, modify devices, speak back, or stop.
+  On 400 held-out test episodes of an 8-room, 55-entity virtual home (split so similar commands never appear in both train and test),
+  the <strong>3-Stage Cascade</strong> reaches <strong>94.2%</strong> full success (<strong>98.0%</strong>
+  zero unintended writes) in <strong>39.2 ms</strong> P50 CPU / <strong>16.0 ms</strong> GPU / <strong>42.0 ms</strong> NPU latency,
+  while the <strong>Agentic Loop</strong> reaches <strong>90.2%</strong> full success
+  (<strong>99.0%</strong> zero unintended writes) in <strong>91.8 ms</strong> P50 CPU / <strong>40.9 ms</strong>
+  GPU / <strong>124.8 ms</strong> NPU latency—outperforming Cascade on state-dependent conditionals, cross-entity matching, and status readouts.
+</div>
+
+<h2>1. Motivation &amp; Dual-Architecture Design</h2>
+<p>
+  Routine voice commands—such as <em>"make the kitchen lights brighter"</em>, <em>"if the living room TV is on, pause it"</em>,
+  or <em>"play Interstellar soundtrack on Spotify on the living room speaker"</em>—require reading live device state before acting,
+  respecting preconditions, and pulling unseen media titles straight from speech. Rather than forcing a large generative model to
+  emit JSON, <code>nano-voice-agent</code> frames device selection, parameter picking, and readout selection as structured classification
+  and extractive span tasks over small encoders. Both architectures run on the same shared simulator and live Home Assistant adapter,
+  falling back to an external or local LLM only for open-ended conversation or complex weather forecasts.
+</p>
+
+<h3>1.1 3-Stage Cascade (Feed-Forward Pipeline)</h3>
+<p>
+  The <strong>3-Stage Cascade</strong> is optimized for maximum speed and accuracy whenever the target devices can be identified from
+  the spoken command alone. All home devices are pre-encoded once at startup. On each incoming word, <code>TriggerGate</code> (17M)
+  chooses among <code>wait</code>, <code>execute_now</code>, <code>execute_prev</code>, <code>conversation</code>, or
+  <code>accidental</code>. Once triggered, <code>EntitySelector</code> (32M bi-encoder + 32M top-K cross-encoder reranker) selects
+  zero, one, or multiple target devices; the harness fetches all selected device states concurrently and runs a single batched pass
+  of <code>ActionSelector</code> (32M, injecting peer <code>G:</code> states for relative and cross-entity commands) or delegates
+  read-only status questions to the shared <code>ReadoutSelector</code> (17M).
+</p>
+<div class="fig">
+  <img src="./assets/cascade-light.svg" alt="3-Stage Cascade harness diagram" style="max-height:2.05in;" />
+  <div class="fig-cap">Figure 1. 3-Stage Cascade feed-forward harness (130M total / 17M–32M active per stage).</div>
+</div>
+
+<h3>1.2 Agentic Loop (Iterative Read–Act–Speak–Stop)</h3>
+<p>
+  The <strong>Agentic Loop</strong> explores emergent multi-step control in small encoders without hardcoding a fixed pipeline.
+  After <code>TriggerGate</code> fires, <code>StepPlanner</code> (32M) iteratively inspects the user command, past step history,
+  and all 55 candidate home devices to choose the next operation: <code>get_state</code>, <code>set_state</code>,
+  <code>speak_state</code>, <code>answer</code>, or <code>stop</code>. Writes delegate to <code>ParamSelector</code> (32M),
+  which picks directly from that device's valid options and extracts open-ended spans (such as song or movie titles), while
+  <code>speak_state</code> uses the same shared <code>ReadoutSelector</code> (17M). Two design choices keep the loop practical:
+  (1) compact device and context formatting (Section 3) cuts sequence length by a third, and (2) sharing exact device rules between
+  <code>SimulatedHATools</code> and live Home Assistant enables interactive imitation learning (DAgger) and RL directly in the simulator.
+</p>
+<div class="fig">
+  <img src="./assets/agentic-light.svg" alt="Agentic Loop harness diagram" style="max-height:2.15in;" />
+  <div class="fig-cap">Figure 2. Agentic Loop harness (98M total / 17M–32M active per step).</div>
+</div>
+
+<h2>2. Held-Out Evaluation: 3-Stage Cascade vs. Agentic Loop</h2>
+<p>
+  All models were trained from scratch on the synthetic 8-room, 55-entity demo house (<code>configs/demo_house_catalog.json</code>)
+  using fuzzy-cluster-disjoint splits (4,000 train / 350 validation / 400 held-out test episodes) so paraphrased or similar commands
+  never appear in both training and evaluation sets. Checkpoints were exported to ONNX (<code>f32</code>) and verified in OpenVINO
+  both for numerical parity against PyTorch (<code>max diff ≤ 4.9e-4</code> across all bundles) and end-to-end closed-loop accuracy.
+</p>
+
+<table>
+  <thead>
+    <tr><th>Metric (400 Identical Held-Out Episodes)</th><th>3-Stage Cascade</th><th>Agentic Loop (Compressed)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Full Episode Success</strong> (world + speech right)</td><td><strong>94.2%</strong></td><td><strong>90.2%</strong></td></tr>
+    <tr><td><strong>World-State Match</strong> / <strong>Speech Match</strong></td><td><strong>95.8%</strong> / 97.8%</td><td>91.8% / <strong>98.2%</strong></td></tr>
+    <tr><td><strong>Zero Unintended Writes</strong> (safety)</td><td>98.0%</td><td><strong>99.0%</strong></td></tr>
+    <tr><td><strong>GPU Latency</strong> (<code>NVIDIA RTX A400</code>, ORT CUDA)</td><td><strong>16.0 ms</strong> P50 / 42.6 ms P95 / 19.2 ms avg</td><td>40.9 ms P50 / 66.3 ms P95 / 45.3 ms avg</td></tr>
+    <tr><td><strong>CPU Latency</strong> (<code>Intel Core Ultra 5 235</code>, OV 4t)</td><td><strong>39.2 ms</strong> P50 / 97.3 ms P95 / 45.2 ms avg</td><td>91.8 ms P50 / 147.5 ms P95 / 99.4 ms avg</td></tr>
+    <tr><td><strong>NPU Latency</strong> (<code>Intel AI Boost</code>, Arrow Lake OV)</td><td><strong>42.0 ms</strong> P50 / 104.1 ms P95 / 56.5 ms avg</td><td>124.8 ms P50 / 183.5 ms P95 / 116.8 ms avg</td></tr>
+    <tr><td><strong>Shared TriggerGate (17M)</strong> (5,363 test rows)</td><td colspan="2"><strong>97.9%</strong> gate acc · <strong>94.8%</strong> action F1 · <strong>0.14%</strong> false early drop · ~1.05 ms CPU P50</td></tr>
+  </tbody>
+</table>
+<p style="font-size:8pt;color:#475569;margin-top:-4px;">
+  <em>Note on secondary CPU host:</em> On the Windows export workstation (AMD Ryzen AI 9 HX PRO 370, OpenVINO CPU), closed-loop
+  end-to-end eval recorded 45.6 ms P50 / 105.9 ms P95 for Cascade and 105.7 ms avg for Agentic.
+</p>
+
+<div class="fig">
+  <svg viewBox="0 0 660 156" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Segoe UI,Inter,Arial,sans-serif;"><rect x="152" y="4" width="10" height="10" rx="2" fill="#2563eb" /><text x="166" y="12.5" font-size="9" fill="#334155" font-weight="600">3-Stage Cascade P50 (whisker: P95)</text><rect x="366" y="4" width="10" height="10" rx="2" fill="#7c3aed" /><text x="380" y="12.5" font-size="9" fill="#334155" font-weight="600">Agentic Loop P50 (whisker: P95)</text><line x1="152.0" y1="22" x2="152.0" y2="138" stroke="#e2e8f0" stroke-width="1" /><text x="152.0" y="150" text-anchor="middle" font-size="8.2" fill="#64748b">0 ms</text><line x1="262.3" y1="22" x2="262.3" y2="138" stroke="#e2e8f0" stroke-width="1" /><text x="262.3" y="150" text-anchor="middle" font-size="8.2" fill="#64748b">50 ms</text><line x1="372.5" y1="22" x2="372.5" y2="138" stroke="#e2e8f0" stroke-width="1" /><text x="372.5" y="150" text-anchor="middle" font-size="8.2" fill="#64748b">100 ms</text><line x1="482.8" y1="22" x2="482.8" y2="138" stroke="#e2e8f0" stroke-width="1" /><text x="482.8" y="150" text-anchor="middle" font-size="8.2" fill="#64748b">150 ms</text><text x="144" y="46" text-anchor="end" font-size="9" font-weight="600" fill="#1e293b">GPU (RTX A400, CUDA)</text><rect x="152" y="28" width="35.3" height="12" rx="2.5" fill="#2563eb" /><line x1="187.3" y1="34" x2="245.9" y2="34" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="3 2" /><line x1="245.9" y1="30" x2="245.9" y2="38" stroke="#2563eb" stroke-width="1.6" /><text x="250.9" y="37.5" font-size="8.2" fill="#1e40af" font-weight="600">16.0 / 42.6 ms</text><rect x="152" y="43" width="90.2" height="12" rx="2.5" fill="#7c3aed" /><line x1="242.2" y1="49" x2="298.2" y2="49" stroke="#c4b5fd" stroke-width="1.6" stroke-dasharray="3 2" /><line x1="298.2" y1="45" x2="298.2" y2="53" stroke="#7c3aed" stroke-width="1.6" /><text x="303.2" y="52.5" font-size="8.2" fill="#5b21b6" font-weight="600">40.9 / 66.3 ms</text><text x="144" y="84" text-anchor="end" font-size="9" font-weight="600" fill="#1e293b">CPU (Core Ultra 5, 4t)</text><rect x="152" y="66" width="86.4" height="12" rx="2.5" fill="#2563eb" /><line x1="238.4" y1="72" x2="366.6" y2="72" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="3 2" /><line x1="366.6" y1="68" x2="366.6" y2="76" stroke="#2563eb" stroke-width="1.6" /><text x="371.6" y="75.5" font-size="8.2" fill="#1e40af" font-weight="600">39.2 / 97.3 ms</text><rect x="152" y="81" width="202.4" height="12" rx="2.5" fill="#7c3aed" /><line x1="354.4" y1="87" x2="477.3" y2="87" stroke="#c4b5fd" stroke-width="1.6" stroke-dasharray="3 2" /><line x1="477.3" y1="83" x2="477.3" y2="91" stroke="#7c3aed" stroke-width="1.6" /><text x="482.3" y="90.5" font-size="8.2" fill="#5b21b6" font-weight="600">91.8 / 147.5 ms</text><text x="144" y="122" text-anchor="end" font-size="9" font-weight="600" fill="#1e293b">NPU (Arrow Lake OV)</text><rect x="152" y="104" width="92.6" height="12" rx="2.5" fill="#2563eb" /><line x1="244.6" y1="110" x2="381.6" y2="110" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="3 2" /><line x1="381.6" y1="106" x2="381.6" y2="114" stroke="#2563eb" stroke-width="1.6" /><text x="386.6" y="113.5" font-size="8.2" fill="#1e40af" font-weight="600">42.0 / 104.1 ms</text><rect x="152" y="119" width="275.2" height="12" rx="2.5" fill="#7c3aed" /><line x1="427.2" y1="125" x2="556.6" y2="125" stroke="#c4b5fd" stroke-width="1.6" stroke-dasharray="3 2" /><line x1="556.6" y1="121" x2="556.6" y2="129" stroke="#7c3aed" stroke-width="1.6" /><text x="561.6" y="128.5" font-size="8.2" fill="#5b21b6" font-weight="600">124.8 / 183.5 ms</text></svg>
+  <div class="fig-cap">Figure 3. End-to-end episode latency (P50 solid bar, P95 dashed whisker) across GPU, CPU, and Arrow Lake NPU.</div>
+</div>
+
+<h3>2.1 Where Each Architecture Wins (Side-by-Side Analysis)</h3>
+<p>
+  Comparing both systems across the exact same 23 command families clarifies the architectural tradeoff:
+</p>
+<ul>
+  <li><strong>3-Stage Cascade</strong> wins on relative commands (<strong>98.2% vs. 75.0%</strong>, <code>n=56</code>), multi-entity compound commands
+  (<strong>85.7% vs. 71.4%</strong>, <code>n=21</code>), and follow-up continuations (<strong>96.6% vs. 89.7%</strong>, <code>n=29</code>),
+  while cutting Core Ultra 5 CPU P50 latency by <strong>2.3×</strong> (<code>39.2 ms</code> vs. <code>91.8 ms</code>). Fetching every
+  mentioned device's state up front lets <code>ActionSelector</code> (97.3% val EM, 100.0% <code>status_query</code> accuracy) compute
+  relative updates in one batched pass without multi-step compounding errors.</li>
+  <li><strong>Agentic Loop</strong> wins on conditional actions that require checking device state first (<strong>92.3% vs. 76.9%</strong>,
+  <code>n=13</code>), cross-entity matching (<strong>95.5% vs. 90.9%</strong>, <code>n=22</code>), and status readouts
+  (<strong>89.5% vs. 86.8%</strong>, <code>n=38</code>), while achieving slightly higher safety (<strong>99.0% vs. 98.0%</strong> zero
+  unintended writes). On multi-hop area filtering (<code>area_filter_action</code>), Agentic also scored 6/6 vs. Cascade's 3/6—consistent
+  with its ability to inspect room state before picking targets—though <code>n=6</code> is too small for percentage claims.</li>
+</ul>
+
+<div class="fig">
+  <svg viewBox="0 0 660 258" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Segoe UI,Inter,Arial,sans-serif;"><rect x="178" y="4" width="10" height="10" rx="2" fill="#2563eb" /><text x="192" y="12.5" font-size="9" fill="#334155" font-weight="600">3-Stage Cascade Full Pass (%)</text><rect x="372" y="4" width="10" height="10" rx="2" fill="#7c3aed" /><text x="386" y="12.5" font-size="9" fill="#334155" font-weight="600">Agentic Loop Full Pass (%)</text><line x1="176.0" y1="20" x2="176.0" y2="244" stroke="#e2e8f0" stroke-width="1" /><text x="176.0" y="255" text-anchor="middle" font-size="8" fill="#64748b">0%</text><line x1="262.2" y1="20" x2="262.2" y2="244" stroke="#e2e8f0" stroke-width="1" /><text x="262.2" y="255" text-anchor="middle" font-size="8" fill="#64748b">25%</text><line x1="348.5" y1="20" x2="348.5" y2="244" stroke="#e2e8f0" stroke-width="1" /><text x="348.5" y="255" text-anchor="middle" font-size="8" fill="#64748b">50%</text><line x1="434.8" y1="20" x2="434.8" y2="244" stroke="#e2e8f0" stroke-width="1" /><text x="434.8" y="255" text-anchor="middle" font-size="8" fill="#64748b">75%</text><line x1="521.0" y1="20" x2="521.0" y2="244" stroke="#e2e8f0" stroke-width="1" /><text x="521.0" y="255" text-anchor="middle" font-size="8" fill="#64748b">100%</text><text x="168" y="37" text-anchor="end" font-size="8.6" font-weight="600" fill="#1e293b">relative_get_set (n=56)</text><rect x="176" y="24" width="338.8" height="9" rx="2" fill="#2563eb" /><text x="518.8" y="31.5" font-size="7.8" fill="#1e40af">98.2%</text><rect x="176" y="35" width="258.8" height="9" rx="2" fill="#7c3aed" /><text x="438.8" y="42.5" font-size="7.8" fill="#5b21b6">75.0%</text><text x="652" y="37" text-anchor="end" font-size="8" font-weight="700" fill="#1d4ed8">Cascade +23.2 pp</text><text x="168" y="65" text-anchor="end" font-size="8.6" font-weight="600" fill="#1e293b">multi_entity_compound (n=21)</text><rect x="176" y="52" width="295.7" height="9" rx="2" fill="#2563eb" /><text x="475.7" y="59.5" font-size="7.8" fill="#1e40af">85.7%</text><rect x="176" y="63" width="246.4" height="9" rx="2" fill="#7c3aed" /><text x="426.4" y="70.5" font-size="7.8" fill="#5b21b6">71.4%</text><text x="652" y="65" text-anchor="end" font-size="8" font-weight="700" fill="#1d4ed8">Cascade +14.3 pp</text><text x="168" y="93" text-anchor="end" font-size="8.6" font-weight="600" fill="#1e293b">continuation (n=29)</text><rect x="176" y="80" width="333.1" height="9" rx="2" fill="#2563eb" /><text x="513.1" y="87.5" font-size="7.8" fill="#1e40af">96.5%</text><rect x="176" y="91" width="309.3" height="9" rx="2" fill="#7c3aed" /><text x="489.3" y="98.5" font-size="7.8" fill="#5b21b6">89.7%</text><text x="652" y="93" text-anchor="end" font-size="8" font-weight="700" fill="#1d4ed8">Cascade +6.9 pp</text><text x="168" y="121" text-anchor="end" font-size="8.6" font-weight="600" fill="#1e293b">conditional_false (n=18)</text><rect x="176" y="108" width="287.5" height="9" rx="2" fill="#2563eb" /><text x="467.5" y="115.5" font-size="7.8" fill="#1e40af">83.3%</text><rect x="176" y="119" width="268.3" height="9" rx="2" fill="#7c3aed" /><text x="448.3" y="126.5" font-size="7.8" fill="#5b21b6">77.8%</text><text x="652" y="121" text-anchor="end" font-size="8" font-weight="700" fill="#1d4ed8">Cascade +5.5 pp</text><text x="168" y="149" text-anchor="end" font-size="8.6" font-weight="600" fill="#1e293b">direct_light (n=43)</text><rect x="176" y="136" width="337.0" height="9" rx="2" fill="#2563eb" /><text x="517.0" y="143.5" font-size="7.8" fill="#1e40af">97.7%</text><rect x="176" y="147" width="320.9" height="9" rx="2" fill="#7c3aed" /><text x="500.9" y="154.5" font-size="7.8" fill="#5b21b6">93.0%</text><text x="652" y="149" text-anchor="end" font-size="8" font-weight="700" fill="#1d4ed8">Cascade +4.7 pp</text><text x="168" y="177" text-anchor="end" font-size="8.6" font-weight="600" fill="#1e293b">speak_state (n=38)</text><rect x="176" y="164" width="299.6" height="9" rx="2" fill="#2563eb" /><text x="479.6" y="171.5" font-size="7.8" fill="#1e40af">86.8%</text><rect x="176" y="175" width="308.7" height="9" rx="2" fill="#7c3aed" /><text x="488.7" y="182.5" font-size="7.8" fill="#5b21b6">89.5%</text><text x="652" y="177" text-anchor="end" font-size="8" font-weight="700" fill="#6d28d9">Agentic +2.6 pp</text><text x="168" y="205" text-anchor="end" font-size="8.6" font-weight="600" fill="#1e293b">cross_entity_match (n=22)</text><rect x="176" y="192" width="313.6" height="9" rx="2" fill="#2563eb" /><text x="493.6" y="199.5" font-size="7.8" fill="#1e40af">90.9%</text><rect x="176" y="203" width="329.3" height="9" rx="2" fill="#7c3aed" /><text x="509.3" y="210.5" font-size="7.8" fill="#5b21b6">95.5%</text><text x="652" y="205" text-anchor="end" font-size="8" font-weight="700" fill="#6d28d9">Agentic +4.5 pp</text><text x="168" y="233" text-anchor="end" font-size="8.6" font-weight="600" fill="#1e293b">conditional_true (n=13)</text><rect x="176" y="220" width="265.4" height="9" rx="2" fill="#2563eb" /><text x="445.4" y="227.5" font-size="7.8" fill="#1e40af">76.9%</text><rect x="176" y="231" width="318.5" height="9" rx="2" fill="#7c3aed" /><text x="498.5" y="238.5" font-size="7.8" fill="#5b21b6">92.3%</text><text x="652" y="233" text-anchor="end" font-size="8" font-weight="700" fill="#6d28d9">Agentic +15.4 pp</text></svg>
+  <div class="fig-cap">Figure 4. Largest accuracy gaps across well-supported command families (n ≥ 10) on the 400 held-out test episodes.</div>
+</div>
+
+<div class="keep">
+<h3>2.2 Full Side-by-Side Breakdown by Command Family (400 Held-Out Episodes)</h3>
+<p>
+  Table 2 compares Full Pass accuracy for both architectures across all 23 command families (positive Δ favors 3-Stage Cascade;
+  negative Δ favors Agentic Loop). Families with fewer than 10 episodes are flagged as small samples.
+</p>
+<table>
+  <thead>
+    <tr><th>Command Family</th><th class="num">Episodes (n)</th><th class="num">3-Stage Cascade</th><th class="num">Agentic Loop</th><th class="num">Δ (Cascade − Agentic)</th></tr>
+  </thead>
+  <tbody><tr><td><code>relative_get_set</code></td><td class='num'>56</td><td class='num'><strong>98.2%</strong></td><td class='num'>75.0%</td><td class='num'><span style="color:#1d4ed8;font-weight:600;">+23.2 pp</span></td></tr><tr><td><code>media_query</code></td><td class='num'>53</td><td class='num'><strong>100.0%</strong></td><td class='num'>98.1%</td><td class='num'><span style="color:#1d4ed8;font-weight:600;">+1.9 pp</span></td></tr><tr><td><code>direct_light</code></td><td class='num'>43</td><td class='num'><strong>97.7%</strong></td><td class='num'>93.0%</td><td class='num'><span style="color:#1d4ed8;font-weight:600;">+4.7 pp</span></td></tr><tr><td><code>speak_state</code></td><td class='num'>38</td><td class='num'>86.8%</td><td class='num'><strong>89.5%</strong></td><td class='num'><span style="color:#6d28d9;font-weight:600;">-2.6 pp</span></td></tr><tr><td><code>continuation</code></td><td class='num'>29</td><td class='num'><strong>96.5%</strong></td><td class='num'>89.7%</td><td class='num'><span style="color:#1d4ed8;font-weight:600;">+6.9 pp</span></td></tr><tr><td><code>cross_entity_match</code></td><td class='num'>22</td><td class='num'>90.9%</td><td class='num'><strong>95.5%</strong></td><td class='num'><span style="color:#6d28d9;font-weight:600;">-4.5 pp</span></td></tr><tr><td><code>multi_entity_compound</code></td><td class='num'>21</td><td class='num'><strong>85.7%</strong></td><td class='num'>71.4%</td><td class='num'><span style="color:#1d4ed8;font-weight:600;">+14.3 pp</span></td></tr><tr><td><code>conditional_false</code></td><td class='num'>18</td><td class='num'><strong>83.3%</strong></td><td class='num'>77.8%</td><td class='num'><span style="color:#1d4ed8;font-weight:600;">+5.5 pp</span></td></tr><tr><td><code>weather_answer</code></td><td class='num'>16</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>mixed_speak_set</code></td><td class='num'>14</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>conditional_true</code></td><td class='num'>13</td><td class='num'>76.9%</td><td class='num'><strong>92.3%</strong></td><td class='num'><span style="color:#6d28d9;font-weight:600;">-15.4 pp</span></td></tr><tr><td><code>direct_vacuum</code></td><td class='num'>11</td><td class='num'>90.9%</td><td class='num'>90.9%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>direct_media</code></td><td class='num'>10</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>camera_status</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>8</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>direct_timer</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>8</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>area_filter_action</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>6</td><td class='num'>50.0%</td><td class='num'><strong>100.0%</strong></td><td class='num'><span style="color:#6d28d9;font-weight:600;">-50.0 pp</span></td></tr><tr><td><code>camera_compound</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>6</td><td class='num'><strong>100.0%</strong></td><td class='num'>83.3%</td><td class='num'><span style="color:#1d4ed8;font-weight:600;">+16.7 pp</span></td></tr><tr><td><code>camera_disambiguation</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>6</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>direct_camera</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>6</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>direct_auto_lights</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>5</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>direct_humidifier</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>5</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>error_recovery</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>4</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr><tr><td><code>direct_scene</code> <span style="color:#64748b;font-size:7.6pt;">(small n)</span></td><td class='num'>2</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><span style="color:#64748b;">0.0 pp</span></td></tr></tbody>
+</table>
+</div>
+
+<div class="keep">
+<h3>2.3 Agentic Loop Breakdown by Device Domain &amp; Specialist Accuracy</h3>
+<p>
+  Across individual component evaluations, Cascade's <code>EntitySelector</code> + Reranker achieves <strong>96.6%</strong> validation
+  exact-set match and <code>ActionSelector</code> reaches <strong>97.3%</strong> validation exact match. Inside the Agentic Loop,
+  <code>StepPlanner</code> reaches <strong>98.43%</strong> step accuracy (ECE 0.0149),
+  <code>ParamSelector</code> reaches <strong>89.56%</strong> exact match
+  (<strong>98.1%</strong> unseen media span EM), and the shared <code>ReadoutSelector</code>
+  reaches <strong>86.67%</strong> exact match (<strong>89.8%</strong> noul F1). Most remaining
+  Agentic errors occur in <code>ParamSelector</code> on multi-attribute domains like <code>humidifier</code> and <code>vacuum</code> rather
+  than in <code>StepPlanner</code> routing:
+</p>
+<table>
+  <thead><tr><th>Test Domain</th><th class="num">Episodes</th><th class="num">World Match</th><th class="num">Speech Match</th><th class="num">Zero Unintended</th><th class="num">Full Success</th></tr></thead>
+  <tbody><tr><td><code>light</code></td><td class='num'>174</td><td class='num'>93.7%</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><strong>93.7%</strong></td></tr><tr><td><code>media</code></td><td class='num'>84</td><td class='num'>86.9%</td><td class='num'>96.4%</td><td class='num'>98.8%</td><td class='num'><strong>84.5%</strong></td></tr><tr><td><code>vacuum</code></td><td class='num'>26</td><td class='num'>76.9%</td><td class='num'>100.0%</td><td class='num'>88.5%</td><td class='num'><strong>76.9%</strong></td></tr><tr><td><code>humidifier</code></td><td class='num'>24</td><td class='num'>83.3%</td><td class='num'>91.7%</td><td class='num'>100.0%</td><td class='num'><strong>75.0%</strong></td></tr><tr><td><code>multi_domain</code></td><td class='num'>24</td><td class='num'>95.8%</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><strong>95.8%</strong></td></tr><tr><td><code>camera</code></td><td class='num'>23</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><strong>100.0%</strong></td></tr><tr><td><code>weather</code></td><td class='num'>17</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><strong>100.0%</strong></td></tr><tr><td><code>timer</code></td><td class='num'>11</td><td class='num'>100.0%</td><td class='num'>90.9%</td><td class='num'>100.0%</td><td class='num'><strong>90.9%</strong></td></tr><tr><td><code>conversation</code></td><td class='num'>9</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><strong>100.0%</strong></td></tr><tr><td><code>auto_lights</code></td><td class='num'>6</td><td class='num'>100.0%</td><td class='num'>83.3%</td><td class='num'>100.0%</td><td class='num'><strong>83.3%</strong></td></tr><tr><td><code>scene</code></td><td class='num'>2</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'><strong>100.0%</strong></td></tr></tbody>
+</table>
+</div>
+
+<h2>3. Context Compression A/B (Agentic Loop <code>StepPlanner</code> 32M)</h2>
+<p>
+  Because <code>StepPlanner</code> scores every home entity in a single cross-encoder pass, input sequence length directly governs
+  both CPU latency and GPU training cost. We trained and evaluated <code>standard</code> vs. <code>compressed</code> formatting on
+  the exact same 4,000 train / 350 validation / 400 test episodes (958 test steps) with identical hyperparameters.
+  Crucially, token accounting shows that <strong>over 99% of the token savings (~198 of 199.2 tokens saved per step)</strong> come
+  from compacting the <strong>55 candidate device descriptions</strong> (<code>538.0</code> → <code>340.0</code>
+  tokens, ~3–4 tokens saved per device), while replacing quoted step history with typed prefixes (<code>H:/Q:/G:/W:/S:/E:</code>)
+  saves about 1.2 tokens (<code>40.2</code> → <code>39.0</code>). The result is a <strong>34.5%</strong> shorter input,
+  <strong>1.63×</strong> faster CPU inference, and <strong>1.64×</strong> faster GPU training for a modest <code>-0.63 pp</code>
+  step-accuracy tradeoff (and slightly better calibration ECE).
+</p>
+
+<div class="code-grid">
+  <div class="code-card">
+    <div class="code-card-title">standard (~578.2 mean tokens)</div>
+    <pre># Candidate devices (4 of 55 — ~538 tokens total)
+All lights in Kitchen (area_lights)
+Pendant Lamp (light, Kitchen)
+Living Room TV (media_player)
+Home Weather Current (weather_current)
+
+# Prompt &amp; step history (~40 tokens)
+"Make the bedroom lights brighter"
+Bedroom lights brightness 50% -&gt; 75%
+"and dim the kitchen lights if they're on"
+[get] Kitchen lights: on, brightness 80%
+Take your action:</pre>
+  </div>
+  <div class="code-card">
+    <div class="code-card-title">compressed (~379.0 mean tokens · -34.5%)</div>
+    <pre># Candidate devices (4 of 55 — ~340 tokens total)
+area:Kitchen
+Pendant Lamp|Kitchen
+media:Living Room TV
+weather now:Home Weather
+
+# Prompt &amp; step history (~39 tokens)
+H:Make the bedroom lights brighter -&gt; Bedroom lights brightness 50% -&gt; 75%
+Q:and dim the kitchen lights if they're on
+G:Kitchen lights: on, brightness 80%
+Act:</pre>
+  </div>
+</div>
+
+<div class="fig">
+  <svg viewBox="0 0 660 104" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Segoe UI,Inter,Arial,sans-serif;"><rect x="104" y="4" width="10" height="10" rx="2" fill="#0ea5e9" /><text x="118" y="12.5" font-size="8.8" fill="#334155" font-weight="600">Prompt &amp; Step History (~40 vs 39 tok)</text><rect x="330" y="4" width="10" height="10" rx="2" fill="#2563eb" /><text x="344" y="12.5" font-size="8.8" fill="#334155" font-weight="600">55 Candidate Device Descriptions (~538 vs 340 tok)</text><text x="96" y="42" text-anchor="end" font-size="9" font-weight="700" fill="#1e293b">standard</text><rect x="104" y="28" width="27.9" height="20" rx="3" fill="#0ea5e9" /><rect x="132.9" y="28" width="373.1" height="20" rx="3" fill="#2563eb" /><text x="318.4" y="41.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">538 device tokens</text><text x="513.0" y="41.5" font-size="8.3" font-weight="600" fill="#334155">578.2 tok · 78.3 ms</text><text x="96" y="74" text-anchor="end" font-size="9" font-weight="700" fill="#1e293b">compressed</text><rect x="104" y="60" width="27.0" height="20" rx="3" fill="#0ea5e9" /><rect x="132.0" y="60" width="235.8" height="20" rx="3" fill="#059669" /><text x="249.0" y="73.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">340 device tokens</text><text x="374.9" y="73.5" font-size="8.3" font-weight="600" fill="#334155">379.0 tok (-34.5%) · 48.0 ms (1.63×)</text></svg>
+  <div class="fig-cap">Figure 5. Mean StepPlanner input composition: shortening the 55 device descriptions accounts for 99.4% of token savings.</div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Context Mode</th><th class="num">Mean Tokens</th><th class="num">Context / Devices</th><th class="num">P95 Tokens</th><th class="num">Step Acc</th><th class="num">Cal. PPL</th><th class="num">ECE</th><th class="num">CPU P50</th><th class="num">GPU Train (6 ep)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>standard</code></td>
+      <td class="num">578.2</td>
+      <td class="num">40.2 / 538.0</td>
+      <td class="num">615.0</td>
+      <td class="num">99.06%</td>
+      <td class="num">1.045</td>
+      <td class="num">0.0158</td>
+      <td class="num">78.27 ms</td>
+      <td class="num">56.4 min</td>
+    </tr>
+    <tr>
+      <td><strong><code>compressed</code></strong></td>
+      <td class="num"><strong>379.0 (-34.5%)</strong></td>
+      <td class="num"><strong>39.0 / 340.0</strong></td>
+      <td class="num"><strong>417.0</strong></td>
+      <td class="num"><strong>98.43%</strong></td>
+      <td class="num"><strong>1.062</strong></td>
+      <td class="num"><strong>0.0149</strong></td>
+      <td class="num"><strong>48.00 ms (1.63×)</strong></td>
+      <td class="num"><strong>34.4 min (1.64×)</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. Five-Algorithm Calibrated RL Comparison (Agentic Loop <code>StepPlanner</code> 32M)</h2>
+<p>
+  Training the Agentic Loop follows three phases: (1) <strong>Off-policy SFT</strong> on expert trajectories,
+  (2) <strong>On-policy SFT (DAgger)</strong>—running the model live in <code>SimulatedHATools</code> and harvesting expert corrections
+  on the states it actually visits—and (3) <strong>RL</strong> from episode rewards alone. Here we compare five RL algorithms
+  (<code>GRPO</code>, <code>AWR</code>, <code>DAPO</code>, <code>RLOO</code>, and <code>CISPO</code>) on <code>StepPlanner</code>
+  starting from identical weights and training pools, evaluated on 150 held-out validation episodes.
+</p>
+<p>
+  Because each step chooses from a finite menu of valid actions (<code>|A(s<sub>t</sub>)| ≤ 2 + 3N</code>), we compute
+  <strong>exact masked reverse KL</strong> directly over legal unmasked choices rather than relying on noisy Monte-Carlo estimators.
+  All five algorithms share <strong>Outcome-Mass Alignment</strong> (<code>1/|τ|</code> step weighting so long trajectories never
+  overpower short ones) and <strong>0.25-weighted unanimous-success KL anchoring</strong> (retaining one trajectory from all-passing
+  groups with zero advantage purely to anchor the KL penalty and prevent forgetting). In addition, <code>DAPO</code>,
+  <code>CISPO</code>, and <code>AWR</code> enable <strong>GiGPO anchor-state credit</strong> (grouping trajectories that share an
+  identical mid-episode state to assign step-level credit at the branching point), while <code>AWR</code> filters updates strictly
+  to positive-advantage successful transitions (<code>return &gt; 0.5</code>) so all-failed groups never reinforce premature stopping:
+</p>
+<div class="eq">
+  D<sub>KL</sub>(π<sub>θ</sub>(· | s<sub>t</sub>) ‖ π<sub>ref</sub>(· | s<sub>t</sub>)) = ∑<sub>a ∈ A(s<sub>t</sub>)</sub> π<sub>θ</sub>(a | s<sub>t</sub>) · (log π<sub>θ</sub>(a | s<sub>t</sub>) − log π<sub>ref</sub>(a | s<sub>t</sub>))
+</div>
+
+<div class="fig">
+  <svg viewBox="0 0 660 151" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Segoe UI,Inter,Arial,sans-serif;"><rect x="88" y="3" width="10" height="10" rx="2" fill="#059669" /><text x="102" y="11.5" font-size="8.8" fill="#334155" font-weight="600">World Match Gain (pp above 66.7% base)</text><rect x="336" y="3" width="10" height="10" rx="2" fill="#2563eb" /><text x="350" y="11.5" font-size="8.8" fill="#334155" font-weight="600">Full Success Gain (pp)</text><text x="80" y="35" text-anchor="end" font-size="9" font-weight="700" fill="#1e293b">GRPO</text><rect x="88" y="22" width="365.1" height="9" rx="2" fill="#059669" /><text x="458.1" y="29.5" font-size="8" font-weight="700" fill="#047857">+4.67 pp (71.3%)</text><rect x="88" y="33" width="312.7" height="9" rx="2" fill="#2563eb" /><text x="405.7" y="40.5" font-size="8" fill="#1d4ed8">+4.00 pp</text><text x="80" y="60" text-anchor="end" font-size="9" font-weight="700" fill="#1e293b">AWR</text><rect x="88" y="47" width="365.1" height="9" rx="2" fill="#059669" /><text x="458.1" y="54.5" font-size="8" font-weight="700" fill="#047857">+4.67 pp (71.3%)</text><rect x="88" y="58" width="312.7" height="9" rx="2" fill="#2563eb" /><text x="405.7" y="65.5" font-size="8" fill="#1d4ed8">+4.00 pp</text><text x="80" y="85" text-anchor="end" font-size="9" font-weight="700" fill="#1e293b">DAPO</text><rect x="88" y="72" width="312.7" height="9" rx="2" fill="#059669" /><text x="405.7" y="79.5" font-size="8" font-weight="700" fill="#047857">+4.00 pp (70.7%)</text><rect x="88" y="83" width="260.3" height="9" rx="2" fill="#2563eb" /><text x="353.3" y="90.5" font-size="8" fill="#1d4ed8">+3.33 pp</text><text x="80" y="110" text-anchor="end" font-size="9" font-weight="700" fill="#1e293b">RLOO</text><rect x="88" y="97" width="208.7" height="9" rx="2" fill="#059669" /><text x="301.7" y="104.5" font-size="8" font-weight="700" fill="#047857">+2.67 pp (69.3%)</text><rect x="88" y="108" width="208.7" height="9" rx="2" fill="#2563eb" /><text x="301.7" y="115.5" font-size="8" fill="#1d4ed8">+2.67 pp</text><text x="80" y="135" text-anchor="end" font-size="9" font-weight="700" fill="#1e293b">CISPO</text><rect x="88" y="122" width="208.7" height="9" rx="2" fill="#059669" /><text x="301.7" y="129.5" font-size="8" font-weight="700" fill="#047857">+2.67 pp (69.3%)</text><rect x="88" y="133" width="208.7" height="9" rx="2" fill="#2563eb" /><text x="301.7" y="140.5" font-size="8" fill="#1d4ed8">+2.67 pp</text></svg>
+  <div class="fig-cap">Figure 6. Experiment A (undertrained 66.7% base, 12 updates): all five RL algorithms improve closed-loop accuracy, led by GRPO and AWR.</div>
+</div>
+
+<h3>Experiment A — Undertrained Base <code>StepPlanner</code> (400-Episode Base, 12 RL Updates, 150 Val Episodes)</h3>
+<p>
+  To verify that RL can recover closed-loop accuracy when supervision is scarce, we start from a deliberately undertrained 400-episode
+  checkpoint (66.7% World Match). All five algorithms improve both World Match (final device states match) and Full Success (both
+  device states and spoken reply match) within ~2 minutes on an integrated GPU:
+</p>
+<table>
+  <thead><tr><th>Algorithm</th><th class="num">Pre World Match</th><th class="num">Best World Match</th><th class="num">World Δ</th><th class="num">Full Success Δ</th><th class="num">Reward Δ</th><th class="num">Wall Time</th></tr></thead>
+  <tbody><tr><td><strong>GRPO</strong></td><td class='num'>66.7%</td><td class='num'><strong>71.3%</strong></td><td class='num'>+4.67 pp</td><td class='num'>+4.00 pp</td><td class='num'>+0.0429</td><td class='num'>122 s</td></tr><tr><td><strong>AWR</strong></td><td class='num'>66.7%</td><td class='num'><strong>71.3%</strong></td><td class='num'>+4.67 pp</td><td class='num'>+4.00 pp</td><td class='num'>+0.0419</td><td class='num'>111 s</td></tr><tr><td><strong>DAPO</strong></td><td class='num'>66.7%</td><td class='num'><strong>70.7%</strong></td><td class='num'>+4.00 pp</td><td class='num'>+3.33 pp</td><td class='num'>+0.0396</td><td class='num'>113 s</td></tr><tr><td><strong>RLOO</strong></td><td class='num'>66.7%</td><td class='num'><strong>69.3%</strong></td><td class='num'>+2.67 pp</td><td class='num'>+2.67 pp</td><td class='num'>+0.0296</td><td class='num'>115 s</td></tr><tr><td><strong>CISPO</strong></td><td class='num'>66.7%</td><td class='num'><strong>69.3%</strong></td><td class='num'>+2.67 pp</td><td class='num'>+2.67 pp</td><td class='num'>+0.0197</td><td class='num'>106 s</td></tr></tbody>
+</table>
+
+<div class="keep">
+<h3>Experiment B — Converged Off-Policy SFT + On-Policy SFT (DAgger) <code>StepPlanner</code> (8 RL Updates)</h3>
+<p>
+  Starting from an already-converged planner (91.3% world match, 98.8% step accuracy), further <code>CISPO</code> and
+  <code>GRPO</code> updates hold steady at 91.3% with minimal policy drift (<code>KL &lt; 0.0005</code>) and zero degradation,
+  confirming that the safety rails prevent policy collapse and that remaining errors lie mainly in <code>ParamSelector</code>.
+</p>
+<table>
+  <thead><tr><th>Algorithm</th><th class="num">Pre World Match</th><th class="num">Best World Match</th><th class="num">World Δ</th><th class="num">Rolled Back</th><th class="num">Updates</th></tr></thead>
+  <tbody><tr><td><strong>CISPO</strong></td><td class='num'>91.3%</td><td class='num'>91.3%</td><td class='num'>+0.00 pp</td><td class='num'>No</td><td class='num'>8</td></tr><tr><td><strong>GRPO</strong></td><td class='num'>91.3%</td><td class='num'>91.3%</td><td class='num'>+0.00 pp</td><td class='num'>No</td><td class='num'>8</td></tr></tbody>
+</table>
+</div>
+
+<h2>5. Per-Model Edge CPU &amp; Intel Arrow Lake NPU Latency</h2>
+<p>
+  While Section 2 measures total end-to-end episode latency, this section breaks down individual model latency (batch = 1, P50 median)
+  across AMD Ryzen AI 9 CPU, Intel Core Ultra 5 CPU, and the Intel Arrow Lake NPU. Deploying ModernBERT/Ettin ONNX exports on the
+  Arrow Lake NPU revealed a graph-level bottleneck: HuggingFace exports emit <code>Select(IsNaN(softmax), 0.0, softmax)</code> guards
+  on every attention layer to protect all-masked rows. Because <code>[CLS]</code> is always unmasked, <code>IsNaN</code> never
+  triggers—yet OpenVINO's NPU compiler falls back from the main NPU DPU to slower SHAVE DSPs on those ops, inflating latency by
+  2–4× and triggering Level-Zero fence timeouts (<code>ZE_RESULT_NOT_READY</code>) at <code>seq=680</code>. Stripping these dead
+  nodes in-place at OpenVINO IR load time (<code>strip_isnan_select()</code> in <code>runtime/openvino_runner.py</code>) restores
+  native NPU execution, yielding up to <strong>3.66×</strong> NPU speedups and eliminating the hang:
+</p>
+
+<div class="fig">
+  <svg viewBox="0 0 660 184" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Segoe UI,Inter,Arial,sans-serif;"><rect x="178" y="3" width="10" height="10" rx="2" fill="#dc2626" opacity="0.72" /><text x="192" y="11.5" font-size="8.8" fill="#334155" font-weight="600">Arrow Lake NPU (Raw ONNX)</text><rect x="358" y="3" width="10" height="10" rx="2" fill="#059669" /><text x="372" y="11.5" font-size="8.8" fill="#334155" font-weight="600">Arrow Lake NPU (strip_isnan_select)</text><text x="170" y="35" text-anchor="end" font-size="8.4" font-weight="600" fill="#1e293b">ReadoutSelector 17M (s=120)</text><rect x="178" y="22" width="17.9" height="9" rx="2" fill="#dc2626" opacity="0.72" /><text x="200.9" y="29.5" font-size="7.8" fill="#991b1b">7.0 ms</text><rect x="178" y="33" width="8.2" height="9" rx="2" fill="#059669" /><text x="191.2" y="40.5" font-size="7.8" font-weight="700" fill="#047857">3.2 ms (2.18×)</text><text x="170" y="61" text-anchor="end" font-size="8.4" font-weight="600" fill="#1e293b">Cascade Reranker 32M (s=192)</text><rect x="178" y="48" width="67.3" height="9" rx="2" fill="#dc2626" opacity="0.72" /><text x="250.3" y="55.5" font-size="7.8" fill="#991b1b">26.4 ms</text><rect x="178" y="59" width="20.9" height="9" rx="2" fill="#059669" /><text x="203.9" y="66.5" font-size="7.8" font-weight="700" fill="#047857">8.2 ms (3.22×)</text><text x="170" y="87" text-anchor="end" font-size="8.4" font-weight="600" fill="#1e293b">ActionSelector 32M (s=260)</text><rect x="178" y="74" width="152.1" height="9" rx="2" fill="#dc2626" opacity="0.72" /><text x="335.1" y="81.5" font-size="7.8" fill="#991b1b">59.6 ms</text><rect x="178" y="85" width="53.6" height="9" rx="2" fill="#059669" /><text x="236.6" y="92.5" font-size="7.8" font-weight="700" fill="#047857">21.0 ms (2.84×)</text><text x="170" y="113" text-anchor="end" font-size="8.4" font-weight="600" fill="#1e293b">ParamSelector 32M (s=260)</text><rect x="178" y="100" width="151.1" height="9" rx="2" fill="#dc2626" opacity="0.72" /><text x="334.1" y="107.5" font-size="7.8" fill="#991b1b">59.2 ms</text><rect x="178" y="111" width="53.4" height="9" rx="2" fill="#059669" /><text x="236.4" y="118.5" font-size="7.8" font-weight="700" fill="#047857">20.9 ms (2.83×)</text><text x="170" y="139" text-anchor="end" font-size="8.4" font-weight="600" fill="#1e293b">StepPlanner 32M cmp (s=420)</text><rect x="178" y="126" width="343.8" height="9" rx="2" fill="#dc2626" opacity="0.72" /><text x="526.8" y="133.5" font-size="7.8" fill="#991b1b">134.7 ms</text><rect x="178" y="137" width="94.0" height="9" rx="2" fill="#059669" /><text x="277.0" y="144.5" font-size="7.8" font-weight="700" fill="#047857">36.8 ms (3.66×)</text><text x="170" y="165" text-anchor="end" font-size="8.4" font-weight="600" fill="#1e293b">StepPlanner 32M std (s=680)</text><rect x="178" y="152" width="370.0" height="9" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="4 2" /><text x="363.0" y="159.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#b91c1c">Fence timeout (ZE_RESULT_NOT_READY)</text><rect x="178" y="163" width="100.7" height="9" rx="2" fill="#059669" /><text x="283.7" y="170.5" font-size="7.8" font-weight="700" fill="#047857">39.5 ms (Fixes hang)</text></svg>
+  <div class="fig-cap">Figure 7. Arrow Lake NPU latency before and after stripping dead IsNaN+Select attention guards at OpenVINO load time.</div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Model &amp; Operating Shape</th><th class="num">Ryzen AI 9 CPU</th><th class="num">Core Ultra 5 CPU</th><th class="num">Arrow Lake NPU (Raw)</th><th class="num">Arrow Lake NPU (Optimized)</th><th class="num">NPU Speedup (Nodes)</th></tr>
+  </thead>
+  <tbody><tr><td>TriggerGate 17M (s=16)</td><td class='num'>1.02 ms</td><td class='num'>1.05 ms</td><td class='num'>2.30 ms</td><td class='num'>2.57 ms</td><td class='num'>0.89× (7)*</td></tr><tr><td>ReadoutSelector 17M (s=120)</td><td class='num'>3.07 ms</td><td class='num'>3.35 ms</td><td class='num'>7.02 ms</td><td class='num'><strong>3.22 ms</strong></td><td class='num'><strong>2.18×</strong> (7)</td></tr><tr><td>Cascade EntitySelector 32M (s=32)</td><td class='num'>3.04 ms</td><td class='num'>3.72 ms</td><td class='num'>5.37 ms</td><td class='num'><strong>3.95 ms</strong></td><td class='num'><strong>1.36×</strong> (10)</td></tr><tr><td>Cascade EntitySelector 32M (s=64)</td><td class='num'>4.96 ms</td><td class='num'>5.44 ms</td><td class='num'>7.51 ms</td><td class='num'><strong>4.08 ms</strong></td><td class='num'><strong>1.84×</strong> (10)</td></tr><tr><td>Cascade Reranker 32M (k=6, s=128)</td><td class='num'>9.37 ms</td><td class='num'>9.83 ms</td><td class='num'>14.10 ms</td><td class='num'><strong>6.08 ms</strong></td><td class='num'><strong>2.32×</strong> (10)</td></tr><tr><td>Cascade Reranker 32M (k=6, s=192)</td><td class='num'>13.57 ms</td><td class='num'>13.91 ms</td><td class='num'>26.37 ms</td><td class='num'><strong>8.20 ms</strong></td><td class='num'><strong>3.22×</strong> (10)</td></tr><tr><td>Cascade ActionSelector 32M (light, s=260)</td><td class='num'>19.52 ms</td><td class='num'>19.84 ms</td><td class='num'>59.60 ms</td><td class='num'><strong>21.01 ms</strong></td><td class='num'><strong>2.84×</strong> (10)</td></tr><tr><td>Cascade ActionSelector 32M (media, s=380)</td><td class='num'>29.81 ms</td><td class='num'>30.12 ms</td><td class='num'>79.82 ms</td><td class='num'><strong>41.07 ms</strong></td><td class='num'><strong>1.94×</strong> (10)</td></tr><tr><td>ParamSelector 32M (light, s=260)</td><td class='num'>19.23 ms</td><td class='num'>19.59 ms</td><td class='num'>59.20 ms</td><td class='num'><strong>20.91 ms</strong></td><td class='num'><strong>2.83×</strong> (10)</td></tr><tr><td>ParamSelector 32M (media, s=380)</td><td class='num'>29.76 ms</td><td class='num'>30.01 ms</td><td class='num'>80.13 ms</td><td class='num'><strong>41.12 ms</strong></td><td class='num'><strong>1.95×</strong> (10)</td></tr><tr><td>StepPlanner 32M compressed (s=420)</td><td class='num'>32.56 ms</td><td class='num'>33.03 ms</td><td class='num'>134.72 ms</td><td class='num'><strong>36.83 ms</strong></td><td class='num'><strong>3.66×</strong> (10)</td></tr><tr><td>StepPlanner 32M standard (s=680)</td><td class='num'>66.09 ms</td><td class='num'>69.70 ms</td><td class='num'>Timeout (ZE_NOT_READY)</td><td class='num'><strong>39.47 ms</strong></td><td class='num'><strong>Fixes hang</strong> (10)</td></tr></tbody>
+</table>
+<p style="font-size:7.9pt;color:#475569;margin-top:-5px;">
+  <em>* TriggerGate (<code>seq=16</code>) is launch-overhead bound on NPU (2.57 ms) and runs faster on CPU (1.02–1.05 ms).</em>
+</p>
+<div class="callout">
+  <strong>Runtime Latency Takeaway:</strong> Combining <code>strip_isnan_select()</code> with pre-indexed Stage 2 entity banks,
+  batched Stage 3 inference, compiled static catalog-tail caching, and a persistent Home Assistant WebSocket state cache keeps
+  end-to-end voice turns at <strong>39.2 ms</strong> (Cascade) and <strong>91.8 ms</strong> (Agentic) P50 on an Intel Core Ultra 5 CPU,
+  and <strong>16.0 ms / 40.9 ms</strong> on an entry-level RTX A400 GPU.
+</div>
+
+<h2>6. Runtime Stack, MLOps &amp; Limitations</h2>
+<p>
+  <strong>Torch-Free Edge Runtime &amp; Interactive Simulator:</strong> Inference runs purely on OpenVINO (x86-64 Intel/AMD and ARM64
+  CPUs, plus Intel NPUs) or ONNX Runtime CUDA with zero PyTorch dependency. The repo includes an interactive 8-room 2D floorplan
+  web simulator (<code>nano-voice-agent web --download</code>) and CLI REPL so users can inspect both architectures live with zero
+  hardware or API keys.
+</p>
+<p>
+  <strong>Offline MLOps Pipeline:</strong> For home-specific retraining, <code>nano-voice-agent</code> includes a 3-track SQLite
+  snapshot DAG (<code>agentic</code>, <code>cascade</code>, <code>trigger</code>) with staleness hashing, a provider-agnostic
+  4-phase blind-oracle curation runner, a CUDA/ROCm/CPU job daemon, a 19-tool MCP server, and a live training dashboard
+  (<code>mlops/dashboard.py</code>).
+</p>
+<p>
+  <strong>Honest Limitations:</strong>
+</p>
+<ul>
+  <li><strong>Home-specific training:</strong> Training <code>17M</code>–<code>32M</code> encoders on a specific home's device catalog
+  is what enables &gt;94% closed-loop accuracy. Adding many new rooms or device types requires updating the catalog and running a short
+  incremental fine-tune (~5–15 minutes).</li>
+  <li><strong>Cascade vs. Agentic tradeoff:</strong> The 3-Stage Cascade is 2.3× faster on CPU and more accurate overall
+  (94.2% vs. 90.2%), while the Agentic Loop performs better when commands require checking device state first, matching across
+  devices, or speaking status readouts, with slightly fewer unintended writes (99.0% vs. 98.0%).</li>
+  <li><strong>Open-ended conversation:</strong> General knowledge questions and detailed future weather forecasts still delegate to
+  an external or local LLM (<code>OPENAI_BASE_URL</code> for Ollama/vLLM, <code>OPENAI_API_KEY</code>, or <code>GEMINI_API_KEY</code>).
+  Without keys, <code>DemoAnswerer</code> answers using grounded home device states only.</li>
+  <li><strong>NPU fixed input lengths:</strong> OpenVINO's NPU plugin compiles fixed static sequence buckets
+  (<code>64</code>, <code>256</code>, <code>512</code>, <code>768</code>) with first-run caching. Very short inputs like
+  <code>TriggerGate</code> (<code>16</code> tokens) are launch-overhead bound on NPU (<code>2.57 ms</code>) and run faster on CPU
+  (<code>1.02–1.05 ms</code>).</li>
+</ul>
+
+</body>
+</html>

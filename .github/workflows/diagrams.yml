@@ -1,0 +1,41 @@
+name: Render D2 Diagrams
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/diagrams/*.d2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install D2
+        run: curl -fsSL https://d2lang.com/install.sh | sh -s --
+
+      # Render light (Cool Classics) and dark (Dark Mauve) SVGs for every .d2 diagram.
+      - name: Compile D2 diagrams to SVG
+        run: |
+          mkdir -p docs/assets
+          for src in docs/diagrams/*.d2; do
+            name="$(basename "$src" .d2)"
+            d2 --theme 4 --omit-version "$src" "docs/assets/${name}-light.svg"
+            d2 --theme 200 --omit-version "$src" "docs/assets/${name}-dark.svg"
+          done
+
+      # Commit regenerated SVGs only when their contents changed.
+      - name: Commit updated SVGs
+        run: |
+          if ! git diff --quiet docs/assets/ || [ -n "$(git ls-files --others --exclude-standard docs/assets/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/assets/*-light.svg docs/assets/*-dark.svg
+            git commit -m "docs: re-render D2 harness diagrams [skip ci]"
+            git push
+          fi

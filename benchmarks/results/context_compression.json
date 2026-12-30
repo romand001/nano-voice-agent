@@ -1,0 +1,49 @@
+{
+  "modes": {
+    "standard": {
+      "n_steps": 958,
+      "accuracy": 0.9906,
+      "perplexity": 1.0575,
+      "calibrated_perplexity": 1.0446,
+      "ece": 0.0158,
+      "context_tokens_mean": 40.2,
+      "tokens_mean": 578.2,
+      "tokens_p50": 574.0,
+      "tokens_p95": 615.0,
+      "cpu_latency_p50_ms": 78.27,
+      "cpu_latency_p95_ms": 88.76,
+      "by_op": {
+        "answer": 1.0,
+        "get_state": 0.9776,
+        "set_state": 0.989,
+        "speak_state": 0.9667,
+        "stop": 1.0
+      }
+    },
+    "compressed": {
+      "n_steps": 958,
+      "accuracy": 0.9843,
+      "perplexity": 1.0674,
+      "calibrated_perplexity": 1.0623,
+      "ece": 0.0149,
+      "context_tokens_mean": 39.0,
+      "tokens_mean": 379.0,
+      "tokens_p50": 374.0,
+      "tokens_p95": 417.0,
+      "cpu_latency_p50_ms": 48.0,
+      "cpu_latency_p95_ms": 56.91,
+      "by_op": {
+        "answer": 1.0,
+        "get_state": 0.9701,
+        "set_state": 0.9835,
+        "speak_state": 0.9833,
+        "stop": 0.9894
+      }
+    }
+  },
+  "deltas": {
+    "token_reduction_pct": 34.5,
+    "p50_latency_speedup_x": 1.63,
+    "accuracy_delta_pp": -0.63
+  }
+}

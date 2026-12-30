@@ -1,0 +1,72 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    pad: 24
+    data: {
+      elk-nodeNodeBetweenLayers: 30
+      elk-edgeNodeBetweenLayers: 18
+      elk-edgeEdgeBetweenLayers: 18
+      elk-nodeSelfLoop: 24
+      elk-nodeNode: 16
+    }
+  }
+}
+
+direction: right
+
+classes: {
+  model: {
+    shape: rectangle
+    style: {
+      border-radius: 10
+      stroke-width: 2
+      font-size: 16
+      bold: true
+    }
+  }
+  llm: {
+    shape: rectangle
+    style: {
+      border-radius: 10
+      stroke-width: 2
+      stroke-dash: 4
+      font-size: 16
+      bold: true
+    }
+  }
+  outcome: {
+    shape: rectangle
+    style: {
+      border-radius: 999
+      stroke-width: 1
+      font-size: 14
+    }
+  }
+}
+
+tg: TriggerGate {class: model}
+es: EntitySelector {class: model}
+as: ActionSelector {class: model}
+ro: ReadoutSelector {class: model}
+llm: LLM {class: llm}
+
+drop: Drop {class: outcome}
+write: Write Device {class: outcome}
+noop: No-op {class: outcome}
+reply: Reply {class: outcome}
+
+tg -> tg: wait
+tg -> drop: accidental
+tg -> llm: conversation
+tg -> es: execute_now / prev
+
+es -> llm: none
+es -> as: writable
+es -> ro: read-only
+
+as -> write: write params
+as -> noop: no-op
+as -> ro: status query
+
+ro -> reply: speak attributes
+ro -> llm: none

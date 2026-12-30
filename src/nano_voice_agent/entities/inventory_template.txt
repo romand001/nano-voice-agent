@@ -1,0 +1,29 @@
+{%- set ns = namespace(seen=[]) -%}
+{%- for aid in areas() %}
+{{ {"kind": "area", "area_id": aid, "name": area_name(aid), "floor_id": floor_id(aid), "floor_name": floor_name(aid)} | tojson }}
+{%- endfor -%}
+{%- for aid in areas() -%}
+{%- for did in area_devices(aid) -%}
+{%- if did not in ns.seen -%}
+{%- set ns.seen = ns.seen + [did] %}
+{{ {"kind": "device", "device_id": did, "name": device_attr(did, "name"), "manufacturer": device_attr(did, "manufacturer"), "model": device_attr(did, "model"), "area_id": aid} | tojson }}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+{%- for s in states -%}
+{%- set did = device_id(s.entity_id) -%}
+{%- if did and did not in ns.seen -%}
+{%- set ns.seen = ns.seen + [did] %}
+{{ {"kind": "device", "device_id": did, "name": device_attr(did, "name"), "manufacturer": device_attr(did, "manufacturer"), "model": device_attr(did, "model"), "area_id": area_id(did)} | tojson }}
+{%- endif -%}
+{%- set aid = area_id(s.entity_id) -%}
+{%- set cid = config_entry_id(s.entity_id) -%}
+{%- set row = {"kind": "entity", "entity_id": s.entity_id, "domain": s.domain, "platform": config_entry_attr(cid, "domain") if cid else none, "friendly_name": s.name, "state": s.state, "device_id": did, "area_id": aid} -%}
+{%- if "supported_features" in s.attributes %}{% set row = dict(row, supported_features=s.attributes.supported_features) %}{% endif -%}
+{%- if s.attributes.get("device_class") is not none %}{% set row = dict(row, device_class=s.attributes.get("device_class")) %}{% endif -%}
+{%- if s.domain == "light" %}{% set row = dict(row, members=(s.attributes.get("entity_id") or s.attributes.get("group_entities")), static_attrs={"min_color_temp_kelvin": s.attributes.get("min_color_temp_kelvin"), "max_color_temp_kelvin": s.attributes.get("max_color_temp_kelvin"), "supported_color_modes": s.attributes.get("supported_color_modes")}) %}{% endif -%}
+{%- if s.domain == "humidifier" %}{% set row = dict(row, static_attrs={"available_modes": s.attributes.get("available_modes"), "min_humidity": s.attributes.get("min_humidity"), "max_humidity": s.attributes.get("max_humidity")}) %}{% endif -%}
+{%- if s.domain == "media_player" %}{% set row = dict(row, static_attrs={"source_list": s.attributes.get("source_list"), "sound_mode_list": s.attributes.get("sound_mode_list"), "focus_preset_list": s.attributes.get("focus_preset_list")}) %}{% endif -%}
+{%- if s.domain == "automation" %}{% set row = dict(row, automation_id=s.attributes.get("id")) %}{% endif %}
+{{ row | tojson }}
+{%- endfor -%}

@@ -1,0 +1,191 @@
+{
+  "experiment": "constrained",
+  "stepper_checkpoint": "agentic_stepper.pt",
+  "backbone": "jhu-clsp/ettin-encoder-32m",
+  "context_mode": "compressed",
+  "device": "cuda",
+  "n_val_episodes": 150,
+  "config": {
+    "target_updates": 12,
+    "group_size": 8,
+    "groups_per_update": 8,
+    "max_episodes": 450,
+    "backbone_lr": 6e-06,
+    "head_lr": 2.5e-05,
+    "kl_coef": 0.12,
+    "temperature": 1.2,
+    "seed": 2026
+  },
+  "algorithms": {
+    "grpo": {
+      "pre_eval": {
+        "success_rate": 0.62,
+        "world_match": 0.6666666666666666,
+        "speech_match": 0.9133333333333333,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.5720666666666667,
+        "avg_get_state": 0.3933333333333333
+      },
+      "post_eval": {
+        "success_rate": 0.64,
+        "world_match": 0.6933333333333334,
+        "speech_match": 0.92,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.5936666666666667,
+        "avg_get_state": 0.36666666666666664
+      },
+      "best_eval": {
+        "success_rate": 0.66,
+        "world_match": 0.7133333333333334,
+        "speech_match": 0.92,
+        "zero_unintended": 0.9466666666666667,
+        "avg_reward": 0.615,
+        "avg_get_state": 0.4066666666666667
+      },
+      "delta_world_match": 0.0467,
+      "delta_success_rate": 0.04,
+      "delta_mean_reward": 0.0429,
+      "updates": 12,
+      "episodes_scanned": 102,
+      "informative_groups": 96,
+      "rolled_back": true,
+      "elapsed_sec": 122.15
+    },
+    "rloo": {
+      "pre_eval": {
+        "success_rate": 0.62,
+        "world_match": 0.6666666666666666,
+        "speech_match": 0.9133333333333333,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.5720666666666667,
+        "avg_get_state": 0.3933333333333333
+      },
+      "post_eval": {
+        "success_rate": 0.6466666666666666,
+        "world_match": 0.6933333333333334,
+        "speech_match": 0.9266666666666666,
+        "zero_unintended": 0.9466666666666667,
+        "avg_reward": 0.6016666666666667,
+        "avg_get_state": 0.4066666666666667
+      },
+      "best_eval": {
+        "success_rate": 0.6466666666666666,
+        "world_match": 0.6933333333333334,
+        "speech_match": 0.9266666666666666,
+        "zero_unintended": 0.9466666666666667,
+        "avg_reward": 0.6016666666666667,
+        "avg_get_state": 0.4066666666666667
+      },
+      "delta_world_match": 0.0267,
+      "delta_success_rate": 0.0267,
+      "delta_mean_reward": 0.0296,
+      "updates": 12,
+      "episodes_scanned": 103,
+      "informative_groups": 96,
+      "rolled_back": false,
+      "elapsed_sec": 115.07
+    },
+    "dapo": {
+      "pre_eval": {
+        "success_rate": 0.62,
+        "world_match": 0.6666666666666666,
+        "speech_match": 0.9133333333333333,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.5720666666666667,
+        "avg_get_state": 0.3933333333333333
+      },
+      "post_eval": {
+        "success_rate": 0.6466666666666666,
+        "world_match": 0.6933333333333334,
+        "speech_match": 0.9133333333333333,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.6001333333333333,
+        "avg_get_state": 0.36666666666666664
+      },
+      "best_eval": {
+        "success_rate": 0.6533333333333333,
+        "world_match": 0.7066666666666667,
+        "speech_match": 0.92,
+        "zero_unintended": 0.9533333333333334,
+        "avg_reward": 0.6116666666666667,
+        "avg_get_state": 0.4066666666666667
+      },
+      "delta_world_match": 0.04,
+      "delta_success_rate": 0.0333,
+      "delta_mean_reward": 0.0396,
+      "updates": 12,
+      "episodes_scanned": 106,
+      "informative_groups": 96,
+      "rolled_back": true,
+      "elapsed_sec": 112.67
+    },
+    "cispo": {
+      "pre_eval": {
+        "success_rate": 0.62,
+        "world_match": 0.6666666666666666,
+        "speech_match": 0.9133333333333333,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.5720666666666667,
+        "avg_get_state": 0.3933333333333333
+      },
+      "post_eval": {
+        "success_rate": 0.6333333333333333,
+        "world_match": 0.68,
+        "speech_match": 0.92,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.5789333333333334,
+        "avg_get_state": 0.30666666666666664
+      },
+      "best_eval": {
+        "success_rate": 0.6466666666666666,
+        "world_match": 0.6933333333333334,
+        "speech_match": 0.92,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.5917333333333333,
+        "avg_get_state": 0.3333333333333333
+      },
+      "delta_world_match": 0.0267,
+      "delta_success_rate": 0.0267,
+      "delta_mean_reward": 0.0197,
+      "updates": 12,
+      "episodes_scanned": 107,
+      "informative_groups": 96,
+      "rolled_back": true,
+      "elapsed_sec": 105.7
+    },
+    "awr": {
+      "pre_eval": {
+        "success_rate": 0.62,
+        "world_match": 0.6666666666666666,
+        "speech_match": 0.9133333333333333,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.5720666666666667,
+        "avg_get_state": 0.3933333333333333
+      },
+      "post_eval": {
+        "success_rate": 0.6533333333333333,
+        "world_match": 0.7066666666666667,
+        "speech_match": 0.92,
+        "zero_unintended": 0.9333333333333333,
+        "avg_reward": 0.6036666666666667,
+        "avg_get_state": 0.36
+      },
+      "best_eval": {
+        "success_rate": 0.66,
+        "world_match": 0.7133333333333334,
+        "speech_match": 0.92,
+        "zero_unintended": 0.94,
+        "avg_reward": 0.614,
+        "avg_get_state": 0.35333333333333333
+      },
+      "delta_world_match": 0.0467,
+      "delta_success_rate": 0.04,
+      "delta_mean_reward": 0.0419,
+      "updates": 12,
+      "episodes_scanned": 99,
+      "informative_groups": 96,
+      "rolled_back": true,
+      "elapsed_sec": 111.29
+    }
+  }
+}

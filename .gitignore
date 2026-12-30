@@ -1,0 +1,48 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+venv-rocm/
+
+# Local runtime data, secrets, logs, checkpoints, and downloaded weights
+.env
+*.env
+!configs/*.env.example
+data/
+models_cache/
+runs/
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.bin
+*.safetensors
+*.wav
+*.mp3
+phrases.json
+certs/
+*.pem
+*.key
+*.crt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.zed/

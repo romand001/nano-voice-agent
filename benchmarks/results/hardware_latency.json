@@ -1,0 +1,623 @@
+{
+  "hosts": {
+    "AMD Ryzen AI 9 HX PRO 370 (Windows)": {
+      "host_label": "AMD Ryzen AI 9 HX PRO 370 (Windows)",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 26 Model 36 Stepping 0, AuthenticAMD",
+      "threads": 4,
+      "runs": 30,
+      "models": {
+        "trigger_17m": {
+          "onnx_file": "trigger.onnx",
+          "arch": "trigger",
+          "openvino_cpu": {
+            "seq_16": {
+              "seq_len": 16,
+              "p50_ms": 1.02,
+              "p95_ms": 1.42,
+              "mean_ms": 1.1,
+              "runs": 30
+            },
+            "seq_48": {
+              "seq_len": 48,
+              "p50_ms": 1.61,
+              "p95_ms": 2.49,
+              "mean_ms": 1.74,
+              "runs": 30
+            }
+          }
+        },
+        "step_planner_32m_compressed": {
+          "onnx_file": "stepper.onnx",
+          "arch": "step_planner",
+          "openvino_cpu": {
+            "home_55_cmp_s420": {
+              "seq_len": 420,
+              "p50_ms": 32.56,
+              "p95_ms": 34.2,
+              "mean_ms": 32.12,
+              "runs": 30
+            }
+          }
+        },
+        "step_planner_32m_standard": {
+          "onnx_file": "stepper.onnx",
+          "arch": "step_planner",
+          "openvino_cpu": {
+            "home_55_std_s680": {
+              "seq_len": 680,
+              "p50_ms": 66.09,
+              "p95_ms": 67.77,
+              "mean_ms": 66.41,
+              "runs": 30
+            }
+          }
+        },
+        "param_selector_32m": {
+          "onnx_file": "set_state.onnx",
+          "arch": "param_selector",
+          "openvino_cpu": {
+            "light_s260": {
+              "seq_len": 260,
+              "p50_ms": 19.23,
+              "p95_ms": 19.73,
+              "mean_ms": 19.17,
+              "runs": 30
+            },
+            "media_s380": {
+              "seq_len": 380,
+              "p50_ms": 29.76,
+              "p95_ms": 30.67,
+              "mean_ms": 29.9,
+              "runs": 30
+            }
+          }
+        },
+        "readout_selector_17m": {
+          "onnx_file": "speak_state.onnx",
+          "arch": "readout_selector",
+          "openvino_cpu": {
+            "readout_s120": {
+              "seq_len": 120,
+              "p50_ms": 3.07,
+              "p95_ms": 3.22,
+              "mean_ms": 3.13,
+              "runs": 30
+            }
+          }
+        },
+        "cascade_entity_32m": {
+          "onnx_file": "entity.onnx",
+          "arch": "cascade_entity",
+          "openvino_cpu": {
+            "query_s32": {
+              "seq_len": 32,
+              "p50_ms": 3.04,
+              "p95_ms": 3.66,
+              "mean_ms": 3.12,
+              "runs": 30
+            },
+            "query_s64": {
+              "seq_len": 64,
+              "p50_ms": 4.96,
+              "p95_ms": 5.06,
+              "mean_ms": 4.91,
+              "runs": 30
+            }
+          }
+        },
+        "cascade_reranker_32m": {
+          "onnx_file": "entity_reranker.onnx",
+          "arch": "cascade_reranker",
+          "openvino_cpu": {
+            "rerank_k6_s128": {
+              "seq_len": 128,
+              "p50_ms": 9.37,
+              "p95_ms": 9.6,
+              "mean_ms": 9.27,
+              "runs": 30
+            },
+            "rerank_k6_s192": {
+              "seq_len": 192,
+              "p50_ms": 13.57,
+              "p95_ms": 13.67,
+              "mean_ms": 13.63,
+              "runs": 30
+            }
+          }
+        },
+        "cascade_action_32m": {
+          "onnx_file": "action.onnx",
+          "arch": "cascade_action",
+          "openvino_cpu": {
+            "light_s260": {
+              "seq_len": 260,
+              "p50_ms": 19.52,
+              "p95_ms": 20.57,
+              "mean_ms": 19.62,
+              "runs": 30
+            },
+            "media_s380": {
+              "seq_len": 380,
+              "p50_ms": 29.81,
+              "p95_ms": 31.1,
+              "mean_ms": 30.04,
+              "runs": 30
+            }
+          }
+        }
+      }
+    },
+    "Intel Core Ultra 5 235 + Arrow Lake NPU (Linux)": {
+      "host_label": "Intel Core Ultra 5 235 + Arrow Lake NPU (Linux)",
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "threads": 4,
+      "runs": 30,
+      "models": {
+        "trigger_17m": {
+          "onnx_file": "trigger.onnx",
+          "arch": "trigger",
+          "openvino_cpu": {
+            "seq_16": {
+              "seq_len": 16,
+              "p50_ms": 1.05,
+              "p95_ms": 1.12,
+              "mean_ms": 1.06,
+              "runs": 30
+            },
+            "seq_48": {
+              "seq_len": 48,
+              "p50_ms": 1.55,
+              "p95_ms": 1.94,
+              "mean_ms": 1.63,
+              "runs": 30
+            }
+          },
+          "openvino_npu": {
+            "available": true,
+            "without_rewrite": {
+              "seq_16": {
+                "ok": true,
+                "seq_len": 16,
+                "compile_ms": 66.6,
+                "p50_ms": 2.3,
+                "p95_ms": 2.51,
+                "mean_ms": 2.32,
+                "runs": 15
+              },
+              "seq_48": {
+                "ok": true,
+                "seq_len": 48,
+                "compile_ms": 76.0,
+                "p50_ms": 3.36,
+                "p95_ms": 3.61,
+                "mean_ms": 3.38,
+                "runs": 15
+              }
+            },
+            "with_strip_isnan_select": {
+              "seq_16": {
+                "ok": true,
+                "seq_len": 16,
+                "stripped_nodes": 7,
+                "compile_ms": 56.1,
+                "p50_ms": 2.57,
+                "p95_ms": 2.77,
+                "mean_ms": 2.44,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.003906,
+                "speedup_vs_raw_x": 0.89
+              },
+              "seq_48": {
+                "ok": true,
+                "seq_len": 48,
+                "stripped_nodes": 7,
+                "compile_ms": 64.0,
+                "p50_ms": 2.81,
+                "p95_ms": 3.48,
+                "mean_ms": 2.89,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.001953,
+                "speedup_vs_raw_x": 1.2
+              }
+            }
+          }
+        },
+        "step_planner_32m_compressed": {
+          "onnx_file": "stepper.onnx",
+          "arch": "step_planner",
+          "openvino_cpu": {
+            "home_55_cmp_s420": {
+              "seq_len": 420,
+              "p50_ms": 33.03,
+              "p95_ms": 33.28,
+              "mean_ms": 33.05,
+              "runs": 30
+            }
+          },
+          "openvino_npu": {
+            "available": true,
+            "without_rewrite": {
+              "home_55_cmp_s420": {
+                "ok": true,
+                "seq_len": 420,
+                "compile_ms": 99.2,
+                "p50_ms": 134.72,
+                "p95_ms": 135.22,
+                "mean_ms": 134.72,
+                "runs": 15
+              }
+            },
+            "with_strip_isnan_select": {
+              "home_55_cmp_s420": {
+                "ok": true,
+                "seq_len": 420,
+                "stripped_nodes": 10,
+                "compile_ms": 115.5,
+                "p50_ms": 36.83,
+                "p95_ms": 37.34,
+                "mean_ms": 36.87,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.018555,
+                "speedup_vs_raw_x": 3.66
+              }
+            }
+          }
+        },
+        "step_planner_32m_standard": {
+          "onnx_file": "stepper.onnx",
+          "arch": "step_planner",
+          "openvino_cpu": {
+            "home_55_std_s680": {
+              "seq_len": 680,
+              "p50_ms": 69.7,
+              "p95_ms": 70.82,
+              "mean_ms": 69.83,
+              "runs": 30
+            }
+          },
+          "openvino_npu": {
+            "available": true,
+            "without_rewrite": {
+              "home_55_std_s680": {
+                "ok": false,
+                "seq_len": 680,
+                "error": "Exception from src/inference/src/cpp/infer_request.cpp:224:"
+              }
+            },
+            "with_strip_isnan_select": {
+              "home_55_std_s680": {
+                "ok": true,
+                "seq_len": 680,
+                "stripped_nodes": 10,
+                "compile_ms": 111.8,
+                "p50_ms": 39.47,
+                "p95_ms": 40.13,
+                "mean_ms": 39.6,
+                "runs": 30
+              }
+            }
+          }
+        },
+        "param_selector_32m": {
+          "onnx_file": "set_state.onnx",
+          "arch": "param_selector",
+          "openvino_cpu": {
+            "light_s260": {
+              "seq_len": 260,
+              "p50_ms": 19.59,
+              "p95_ms": 19.67,
+              "mean_ms": 19.6,
+              "runs": 30
+            },
+            "media_s380": {
+              "seq_len": 380,
+              "p50_ms": 30.01,
+              "p95_ms": 30.19,
+              "mean_ms": 30.02,
+              "runs": 30
+            }
+          },
+          "openvino_npu": {
+            "available": true,
+            "without_rewrite": {
+              "light_s260": {
+                "ok": true,
+                "seq_len": 260,
+                "compile_ms": 107.5,
+                "p50_ms": 59.2,
+                "p95_ms": 59.5,
+                "mean_ms": 59.16,
+                "runs": 15
+              },
+              "media_s380": {
+                "ok": true,
+                "seq_len": 380,
+                "compile_ms": 143.9,
+                "p50_ms": 80.13,
+                "p95_ms": 80.9,
+                "mean_ms": 80.06,
+                "runs": 15
+              }
+            },
+            "with_strip_isnan_select": {
+              "light_s260": {
+                "ok": true,
+                "seq_len": 260,
+                "stripped_nodes": 10,
+                "compile_ms": 102.3,
+                "p50_ms": 20.91,
+                "p95_ms": 21.49,
+                "mean_ms": 21.02,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.009766,
+                "speedup_vs_raw_x": 2.83
+              },
+              "media_s380": {
+                "ok": true,
+                "seq_len": 380,
+                "stripped_nodes": 10,
+                "compile_ms": 104.7,
+                "p50_ms": 41.12,
+                "p95_ms": 42.13,
+                "mean_ms": 41.29,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.007812,
+                "speedup_vs_raw_x": 1.95
+              }
+            }
+          }
+        },
+        "readout_selector_17m": {
+          "onnx_file": "speak_state.onnx",
+          "arch": "readout_selector",
+          "openvino_cpu": {
+            "readout_s120": {
+              "seq_len": 120,
+              "p50_ms": 3.35,
+              "p95_ms": 4.71,
+              "mean_ms": 3.6,
+              "runs": 30
+            }
+          },
+          "openvino_npu": {
+            "available": true,
+            "without_rewrite": {
+              "readout_s120": {
+                "ok": true,
+                "seq_len": 120,
+                "compile_ms": 901.7,
+                "p50_ms": 7.02,
+                "p95_ms": 7.18,
+                "mean_ms": 7.03,
+                "runs": 15
+              }
+            },
+            "with_strip_isnan_select": {
+              "readout_s120": {
+                "ok": true,
+                "seq_len": 120,
+                "stripped_nodes": 7,
+                "compile_ms": 793.1,
+                "p50_ms": 3.22,
+                "p95_ms": 3.33,
+                "mean_ms": 3.23,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.002197,
+                "speedup_vs_raw_x": 2.18
+              }
+            }
+          }
+        },
+        "cascade_entity_32m": {
+          "onnx_file": "entity.onnx",
+          "arch": "cascade_entity",
+          "openvino_cpu": {
+            "query_s32": {
+              "seq_len": 32,
+              "p50_ms": 3.72,
+              "p95_ms": 4.41,
+              "mean_ms": 3.84,
+              "runs": 30
+            },
+            "query_s64": {
+              "seq_len": 64,
+              "p50_ms": 5.44,
+              "p95_ms": 5.58,
+              "mean_ms": 5.45,
+              "runs": 30
+            }
+          },
+          "openvino_npu": {
+            "available": true,
+            "without_rewrite": {
+              "query_s32": {
+                "ok": true,
+                "seq_len": 32,
+                "compile_ms": 1301.2,
+                "p50_ms": 5.37,
+                "p95_ms": 5.78,
+                "mean_ms": 5.25,
+                "runs": 15
+              },
+              "query_s64": {
+                "ok": true,
+                "seq_len": 64,
+                "compile_ms": 1462.9,
+                "p50_ms": 7.51,
+                "p95_ms": 10.26,
+                "mean_ms": 7.93,
+                "runs": 15
+              }
+            },
+            "with_strip_isnan_select": {
+              "query_s32": {
+                "ok": true,
+                "seq_len": 32,
+                "stripped_nodes": 10,
+                "compile_ms": 1251.4,
+                "p50_ms": 3.95,
+                "p95_ms": 5.2,
+                "mean_ms": 4.07,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.000671,
+                "speedup_vs_raw_x": 1.36
+              },
+              "query_s64": {
+                "ok": true,
+                "seq_len": 64,
+                "stripped_nodes": 10,
+                "compile_ms": 1465.6,
+                "p50_ms": 4.08,
+                "p95_ms": 5.7,
+                "mean_ms": 4.31,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.000488,
+                "speedup_vs_raw_x": 1.84
+              }
+            }
+          }
+        },
+        "cascade_reranker_32m": {
+          "onnx_file": "entity_reranker.onnx",
+          "arch": "cascade_reranker",
+          "openvino_cpu": {
+            "rerank_k6_s128": {
+              "seq_len": 128,
+              "p50_ms": 9.83,
+              "p95_ms": 10.09,
+              "mean_ms": 9.86,
+              "runs": 30
+            },
+            "rerank_k6_s192": {
+              "seq_len": 192,
+              "p50_ms": 13.91,
+              "p95_ms": 14.12,
+              "mean_ms": 13.93,
+              "runs": 30
+            }
+          },
+          "openvino_npu": {
+            "available": true,
+            "without_rewrite": {
+              "rerank_k6_s128": {
+                "ok": true,
+                "seq_len": 128,
+                "compile_ms": 1484.2,
+                "p50_ms": 14.1,
+                "p95_ms": 19.98,
+                "mean_ms": 15.43,
+                "runs": 15
+              },
+              "rerank_k6_s192": {
+                "ok": true,
+                "seq_len": 192,
+                "compile_ms": 1515.0,
+                "p50_ms": 26.37,
+                "p95_ms": 27.8,
+                "mean_ms": 26.65,
+                "runs": 15
+              }
+            },
+            "with_strip_isnan_select": {
+              "rerank_k6_s128": {
+                "ok": true,
+                "seq_len": 128,
+                "stripped_nodes": 10,
+                "compile_ms": 1413.6,
+                "p50_ms": 6.08,
+                "p95_ms": 9.68,
+                "mean_ms": 6.88,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.005859,
+                "speedup_vs_raw_x": 2.32
+              },
+              "rerank_k6_s192": {
+                "ok": true,
+                "seq_len": 192,
+                "stripped_nodes": 10,
+                "compile_ms": 1435.5,
+                "p50_ms": 8.2,
+                "p95_ms": 11.23,
+                "mean_ms": 8.75,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.011719,
+                "speedup_vs_raw_x": 3.22
+              }
+            }
+          }
+        },
+        "cascade_action_32m": {
+          "onnx_file": "action.onnx",
+          "arch": "cascade_action",
+          "openvino_cpu": {
+            "light_s260": {
+              "seq_len": 260,
+              "p50_ms": 19.84,
+              "p95_ms": 19.96,
+              "mean_ms": 19.86,
+              "runs": 30
+            },
+            "media_s380": {
+              "seq_len": 380,
+              "p50_ms": 30.12,
+              "p95_ms": 30.31,
+              "mean_ms": 30.15,
+              "runs": 30
+            }
+          },
+          "openvino_npu": {
+            "available": true,
+            "without_rewrite": {
+              "light_s260": {
+                "ok": true,
+                "seq_len": 260,
+                "compile_ms": 2093.2,
+                "p50_ms": 59.6,
+                "p95_ms": 60.35,
+                "mean_ms": 59.74,
+                "runs": 15
+              },
+              "media_s380": {
+                "ok": true,
+                "seq_len": 380,
+                "compile_ms": 2126.6,
+                "p50_ms": 79.82,
+                "p95_ms": 82.25,
+                "mean_ms": 80.16,
+                "runs": 15
+              }
+            },
+            "with_strip_isnan_select": {
+              "light_s260": {
+                "ok": true,
+                "seq_len": 260,
+                "stripped_nodes": 10,
+                "compile_ms": 1634.2,
+                "p50_ms": 21.01,
+                "p95_ms": 21.35,
+                "mean_ms": 21.08,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.698242,
+                "speedup_vs_raw_x": 2.84
+              },
+              "media_s380": {
+                "ok": true,
+                "seq_len": 380,
+                "stripped_nodes": 10,
+                "compile_ms": 1740.1,
+                "p50_ms": 41.07,
+                "p95_ms": 42.0,
+                "mean_ms": 41.21,
+                "runs": 30,
+                "parity_vs_raw_max_diff": 0.013672,
+                "speedup_vs_raw_x": 1.94
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
